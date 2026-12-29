@@ -125,6 +125,7 @@ export interface FurnitureItem extends Rect {
   floor: "terreo" | "superior";
   rotation?: 0 | 90 | 180 | 270;
   label?: string;
+  flip?: boolean;
 }
 
 export interface ExteriorZone extends Rect {

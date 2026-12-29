@@ -267,7 +267,7 @@ export const MASTER_PLAN: MasterPlan = {
       floors: 2,
       parkingSpots: 1,
       description:
-        "Residência secundária independente de 2 pavimentos com 1 vaga, estar/jantar integrados, cozinha americana, 2 dormitórios (1 suíte) e quintal privativo com deck.",
+        "Residência secundária independente de 2 pavimentos com 1 vaga, estar/jantar integrados, cozinha americana, 2 dormitórios (1 suíte), escritório privativo e quintal com deck.",
       accent: "#B56345",
       roofLabel: "Laje + Telha Termoacústica (i=8%)",
       hasSolarPanels: true,
@@ -778,12 +778,16 @@ export const MASTER_PLAN: MasterPlan = {
       x: 8.75,
       y: 5.15,
       w: 3.4,
-      h: 3.5,
+      h: 3.0,
       description:
-        "Dormitório principal com cama queen, armário embutido e proteção solar por brise.",
+        "Dormitório principal privativo (sem acesso direto à escada) com cama queen, armário embutido e proteção solar por brise.",
       ventilation: "Janelas frontais voltadas ao vento NE.",
-      highlights: ["Brise de madeira frontal", "Armário amplo embutido"],
-      furnitureList: ["Cama Queen", "Criado-mudo", "Guarda-roupa"],
+      highlights: [
+        "Brise de madeira frontal",
+        "Acesso exclusivo pelo hall",
+        "Armário amplo embutido",
+      ],
+      furnitureList: ["Cama Queen", "2 criados-mudos", "Guarda-roupa"],
     },
     {
       id: "s-s-escada",
@@ -796,11 +800,11 @@ export const MASTER_PLAN: MasterPlan = {
       x: 12.15,
       y: 5.15,
       w: 2.1,
-      h: 3.5,
+      h: 3.9,
       description:
-        "Chegada iluminada da escada distribuindo acesso à suíte e quartos.",
+        "Chegada iluminada da escada desembocando diretamente no Hall Superior, preservando a privacidade da suíte.",
       ventilation: "Janela vertical com insolação da manhã.",
-      highlights: ["Luz natural na circulação"],
+      highlights: ["Chegada direta no hall", "Luz natural na circulação"],
       furnitureList: ["Escada reta"],
       hideAreaLabel: true,
     },
@@ -813,13 +817,13 @@ export const MASTER_PLAN: MasterPlan = {
       category: "circulacao",
       unitLabel: "Casa Secundária",
       x: 8.75,
-      y: 8.65,
+      y: 8.15,
       w: 3.4,
-      h: 1.0,
+      h: 1.65,
       description:
-        "Circulação compacta conectando escada, suíte, quarto 02 e banheiros.",
+        "Circulação central recebendo a chegada da escada e distribuindo acesso privativo para suíte, banheiro e segundo dormitório.",
       ventilation: "Ventilação indireta pela janela da escada.",
-      highlights: ["Otimização total da metragem"],
+      highlights: ["Distribui todos os ambientes sem cruzar quartos"],
       furnitureList: [],
       hideAreaLabel: true,
     },
@@ -827,54 +831,59 @@ export const MASTER_PLAN: MasterPlan = {
       id: "s-s-banho-suite",
       buildingId: "secundaria",
       floor: "superior",
-      name: "Banheiro da Suíte",
-      shortLabel: "BWC Suite",
+      name: "Banheiro Superior",
+      shortLabel: "BWC Sup.",
       category: "banho",
       unitLabel: "Casa Secundária",
       x: 12.15,
-      y: 8.65,
+      y: 9.05,
       w: 2.1,
-      h: 1.95,
+      h: 1.7,
       description:
-        "Banheiro privativo da suíte com box em vidro e bancada contemporânea.",
+        "Banheiro completo acessível diretamente pelo Hall Superior, atendendo suíte e quarto 02.",
       ventilation: "Janela alta voltada à lateral leste.",
-      highlights: ["Ventilação natural direta"],
+      highlights: ["Ventilação natural direta", "Acesso pelo hall"],
       furnitureList: ["Box chuveiro", "Bancada com cuba", "Bacia sanitária"],
     },
     {
       id: "s-s-quarto2",
       buildingId: "secundaria",
       floor: "superior",
-      name: "Quarto 02 / Escritório",
+      name: "Quarto 02",
       shortLabel: "Quarto 02",
       category: "intimo",
       unitLabel: "Casa Secundária",
       x: 8.75,
-      y: 9.65,
+      y: 9.8,
       w: 3.4,
-      h: 3.0,
+      h: 2.85,
       description:
-        "Segundo dormitório com vista privilegiada para a copa da jabuticabeira.",
+        "Segundo dormitório com vista privilegiada para a copa da jabuticabeira e acesso direto ao escritório.",
       ventilation: "Janela ampla sul/oeste.",
-      highlights: ["Espaço para cama casal + escrivaninha"],
-      furnitureList: ["Cama casal", "Guarda-roupa", "Escrivaninha"],
+      highlights: ["Espaço para cama casal + armário", "Acesso ao escritório"],
+      furnitureList: ["Cama casal", "Guarda-roupa"],
     },
     {
-      id: "s-s-banho-social",
+      id: "s-s-escritorio",
       buildingId: "secundaria",
       floor: "superior",
-      name: "Banheiro Social (Sup.)",
-      shortLabel: "BWC Soc.",
-      category: "banho",
+      name: "Escritório",
+      shortLabel: "Escritório",
+      category: "intimo",
       unitLabel: "Casa Secundária",
       x: 12.15,
-      y: 10.6,
+      y: 10.75,
       w: 2.1,
-      h: 2.05,
-      description: "Banheiro social completo alinhado à prumada do térreo.",
-      ventilation: "Janela basculante na face leste.",
-      highlights: ["Prumada hidráulica racionalizada"],
-      furnitureList: ["Box chuveiro", "Bancada com cuba", "Bacia sanitária"],
+      h: 1.9,
+      description:
+        "Home office silencioso e iluminado posicionado no lugar do banheiro social, com acesso pelo Quarto 02 e janela voltada à face leste.",
+      ventilation: "Janela lateral leste recebendo o sol suave da manhã.",
+      highlights: [
+        "Bancada ampla para trabalho",
+        "Estante lateral otimizada",
+        "Iluminação natural matinal",
+      ],
+      furnitureList: ["Escrivaninha ampla", "Cadeira ergonômica", "Estante"],
     },
 
     // ================= BLOCO KITNET A (01 & 02) =================
@@ -893,20 +902,12 @@ export const MASTER_PLAN: MasterPlan = {
       ...rectWalls(0.6, 19.0, 6.0, 5.2, 0.15),
       ...rectWalls(8.6, 19.0, 5.8, 5.2, 0.15),
 
-      // Casa Principal — Térreo internal walls
+      // Casa Principal — Térreo internal walls (entrada da escada aberta para dentro da casa / jantar em y=9.05)
       {
         x1: 4.1,
         y1: 9.05,
         x2: 4.1,
         y2: 14.45,
-        thickness: 0.12,
-        kind: "internal",
-      },
-      {
-        x1: 4.1,
-        y1: 9.05,
-        x2: 6.45,
-        y2: 9.05,
         thickness: 0.12,
         kind: "internal",
       },
@@ -929,10 +930,10 @@ export const MASTER_PLAN: MasterPlan = {
       // Cobogó stair feature on alameda side
       { x1: 6.6, y1: 9.2, x2: 6.6, y2: 11.4, thickness: 0.16, kind: "cobogo" },
 
-      // Casa Secundária — Térreo internal walls
+      // Casa Secundária — Térreo internal walls (abertura da escada em y=5.15..6.35)
       {
         x1: 12.15,
-        y1: 5.15,
+        y1: 6.35,
         x2: 12.15,
         y2: 12.65,
         thickness: 0.12,
@@ -1063,7 +1064,7 @@ export const MASTER_PLAN: MasterPlan = {
       },
       {
         x1: 4.1,
-        y1: 9.05,
+        y1: 10.1,
         x2: 4.1,
         y2: 11.55,
         thickness: 0.12,
@@ -1090,10 +1091,18 @@ export const MASTER_PLAN: MasterPlan = {
       { x1: 8.6, y1: 4.9, x2: 14.4, y2: 4.9, thickness: 0.12, kind: "brise" },
       { x1: 6.6, y1: 9.2, x2: 6.6, y2: 11.4, thickness: 0.16, kind: "cobogo" },
 
-      // Casa Secundária — Superior internal walls
+      // Casa Secundária — Superior internal walls (suíte fechada; escada abre somente no Hall em y=8.15..9.05)
       {
         x1: 12.15,
         y1: 5.15,
+        x2: 12.15,
+        y2: 8.15,
+        thickness: 0.12,
+        kind: "internal",
+      },
+      {
+        x1: 12.15,
+        y1: 9.05,
         x2: 12.15,
         y2: 12.65,
         thickness: 0.12,
@@ -1101,25 +1110,33 @@ export const MASTER_PLAN: MasterPlan = {
       },
       {
         x1: 8.75,
-        y1: 8.65,
-        x2: 14.25,
-        y2: 8.65,
-        thickness: 0.12,
-        kind: "internal",
-      },
-      {
-        x1: 8.75,
-        y1: 9.65,
+        y1: 8.15,
         x2: 12.15,
-        y2: 9.65,
+        y2: 8.15,
         thickness: 0.12,
         kind: "internal",
       },
       {
         x1: 12.15,
-        y1: 10.6,
+        y1: 9.05,
         x2: 14.25,
-        y2: 10.6,
+        y2: 9.05,
+        thickness: 0.12,
+        kind: "internal",
+      },
+      {
+        x1: 8.75,
+        y1: 9.8,
+        x2: 12.15,
+        y2: 9.8,
+        thickness: 0.12,
+        kind: "internal",
+      },
+      {
+        x1: 12.15,
+        y1: 10.75,
+        x2: 14.25,
+        y2: 10.75,
         thickness: 0.12,
         kind: "internal",
       },
@@ -1238,13 +1255,15 @@ export const MASTER_PLAN: MasterPlan = {
       { x: 12.15, y: 11.0, width: 0.75, orientation: "v", swing: "ne" },
       { x: 12.9, y: 12.8, width: 0.8, orientation: "h", swing: "nw" },
 
-      // Kitnet 01 entry (from Alameda) + bathroom
+      // Kitnet 01 entry (from Alameda) + bathroom + service area
       { x: 6.6, y: 19.35, width: 0.85, orientation: "v", swing: "sw" },
       { x: 1.8, y: 22.05, width: 0.65, orientation: "h", swing: "se" },
+      { x: 2.6, y: 22.05, width: 0.68, orientation: "h", swing: "ne" },
 
-      // Kitnet 03 entry (from Alameda) + bathroom
+      // Kitnet 03 entry (from Alameda) + bathroom + service area
       { x: 8.6, y: 19.35, width: 0.85, orientation: "v", swing: "se" },
       { x: 12.65, y: 22.05, width: 0.65, orientation: "h", swing: "sw" },
+      { x: 11.82, y: 22.05, width: 0.68, orientation: "h", swing: "nw" },
     ],
 
     superior: [
@@ -1257,18 +1276,20 @@ export const MASTER_PLAN: MasterPlan = {
       { x: 3.75, y: 11.55, width: 0.8, orientation: "h", swing: "se" },
 
       // Casa Secundária upper doors
-      { x: 11.2, y: 8.65, width: 0.8, orientation: "h", swing: "ne" },
-      { x: 12.15, y: 8.85, width: 0.7, orientation: "v", swing: "se" },
-      { x: 11.2, y: 9.65, width: 0.8, orientation: "h", swing: "sw" },
-      { x: 12.15, y: 10.85, width: 0.7, orientation: "v", swing: "se" },
+      { x: 11.2, y: 8.15, width: 0.8, orientation: "h", swing: "ne" },
+      { x: 12.15, y: 9.1, width: 0.65, orientation: "v", swing: "se" },
+      { x: 11.2, y: 9.8, width: 0.8, orientation: "h", swing: "sw" },
+      { x: 12.15, y: 10.95, width: 0.7, orientation: "v", swing: "se" },
 
-      // Kitnet 02 entry (from shared U-stair upper landing) + bathroom
+      // Kitnet 02 entry (from shared U-stair upper landing) + bathroom + service area
       { x: 6.6, y: 19.35, width: 0.85, orientation: "v", swing: "sw" },
       { x: 1.8, y: 22.05, width: 0.65, orientation: "h", swing: "se" },
+      { x: 2.6, y: 22.05, width: 0.68, orientation: "h", swing: "ne" },
 
-      // Kitnet 04 entry (from shared U-stair upper landing) + bathroom
+      // Kitnet 04 entry (from shared U-stair upper landing) + bathroom + service area
       { x: 8.6, y: 19.35, width: 0.85, orientation: "v", swing: "se" },
       { x: 12.65, y: 22.05, width: 0.65, orientation: "h", swing: "sw" },
+      { x: 11.82, y: 22.05, width: 0.68, orientation: "h", swing: "nw" },
     ],
   },
 
@@ -1310,9 +1331,9 @@ export const MASTER_PLAN: MasterPlan = {
       // Casa Secundária
       { x: 9.2, y: 5.0, length: 2.5, orientation: "h", kind: "brise" },
       { x: 14.4, y: 6.2, length: 1.6, orientation: "v", kind: "standard" },
-      { x: 14.4, y: 9.2, length: 0.8, orientation: "v", kind: "high" },
+      { x: 14.4, y: 9.45, length: 0.75, orientation: "v", kind: "high" },
       { x: 9.3, y: 12.8, length: 2.2, orientation: "h", kind: "standard" },
-      { x: 14.4, y: 11.2, length: 0.8, orientation: "v", kind: "high" },
+      { x: 14.4, y: 11.2, length: 1.0, orientation: "v", kind: "standard" },
 
       // Kitnet 02
       { x: 1.1, y: 19.0, length: 1.8, orientation: "h", kind: "standard" },
@@ -1430,7 +1451,15 @@ export const MASTER_PLAN: MasterPlan = {
     { kind: "bar-stool", floor: "terreo", x: 3.28, y: 10.75, w: 0.34, h: 0.34 },
     { kind: "bar-stool", floor: "terreo", x: 3.28, y: 11.4, w: 0.34, h: 0.34 },
     // Stair, Lavabo, Service
-    { kind: "stairs-u", floor: "terreo", x: 4.25, y: 9.2, w: 2.1, h: 2.2 },
+    {
+      kind: "stairs-u",
+      floor: "terreo",
+      x: 4.25,
+      y: 9.2,
+      w: 2.1,
+      h: 2.2,
+      flip: true,
+    },
     { kind: "vanity", floor: "terreo", x: 5.55, y: 11.65, w: 0.78, h: 0.42 },
     { kind: "toilet", floor: "terreo", x: 4.9, y: 11.65, w: 0.44, h: 0.6 },
     { kind: "washer", floor: "terreo", x: 5.65, y: 12.95, w: 0.65, h: 0.65 },
@@ -1474,7 +1503,15 @@ export const MASTER_PLAN: MasterPlan = {
     { kind: "vanity", floor: "superior", x: 1.9, y: 9.18, w: 0.82, h: 0.46 },
     { kind: "toilet", floor: "superior", x: 0.95, y: 10.68, w: 0.44, h: 0.62 },
     // Stair landing
-    { kind: "stairs-u", floor: "superior", x: 4.25, y: 9.2, w: 2.1, h: 2.2 },
+    {
+      kind: "stairs-u",
+      floor: "superior",
+      x: 4.25,
+      y: 9.2,
+      w: 2.1,
+      h: 2.2,
+      flip: true,
+    },
     // Quarto 02
     { kind: "bed-double", floor: "superior", x: 0.95, y: 12.4, w: 1.4, h: 1.9 },
     {
@@ -1538,7 +1575,7 @@ export const MASTER_PLAN: MasterPlan = {
       x: 12.6,
       y: 5.45,
       w: 1.15,
-      h: 3.3,
+      h: 3.4,
     },
     // Kitchen
     { kind: "fridge", floor: "terreo", x: 11.4, y: 9.05, w: 0.64, h: 0.64 },
@@ -1581,40 +1618,53 @@ export const MASTER_PLAN: MasterPlan = {
     {
       kind: "bed-queen",
       floor: "superior",
-      x: 9.55,
-      y: 5.35,
+      x: 10.0,
+      y: 5.3,
       w: 1.55,
       h: 1.95,
     },
-    { kind: "nightstand", floor: "superior", x: 9.05, y: 5.35, w: 0.4, h: 0.4 },
+    { kind: "nightstand", floor: "superior", x: 9.52, y: 5.3, w: 0.4, h: 0.4 },
     {
       kind: "nightstand",
       floor: "superior",
-      x: 11.18,
-      y: 5.35,
+      x: 11.63,
+      y: 5.3,
       w: 0.4,
       h: 0.4,
     },
-    { kind: "wardrobe", floor: "superior", x: 8.85, y: 7.95, w: 2.1, h: 0.55 },
+    { kind: "wardrobe", floor: "superior", x: 8.83, y: 5.8, w: 0.54, h: 1.95 },
     {
       kind: "stairs-straight",
       floor: "superior",
       x: 12.6,
       y: 5.45,
       w: 1.15,
-      h: 3.3,
+      h: 3.4,
     },
-    { kind: "shower", floor: "superior", x: 13.25, y: 8.75, w: 0.9, h: 0.95 },
-    { kind: "vanity", floor: "superior", x: 12.45, y: 10.02, w: 0.8, h: 0.44 },
-    { kind: "toilet", floor: "superior", x: 13.58, y: 9.9, w: 0.44, h: 0.56 },
+    { kind: "shower", floor: "superior", x: 13.25, y: 9.15, w: 0.9, h: 0.95 },
+    { kind: "vanity", floor: "superior", x: 12.4, y: 10.22, w: 0.78, h: 0.42 },
+    { kind: "toilet", floor: "superior", x: 13.58, y: 10.18, w: 0.42, h: 0.5 },
     // Quarto 02
-    { kind: "bed-double", floor: "superior", x: 9.0, y: 10.55, w: 1.4, h: 1.9 },
-    { kind: "wardrobe", floor: "superior", x: 11.5, y: 10.2, w: 0.55, h: 1.55 },
-    { kind: "desk", floor: "superior", x: 10.55, y: 11.98, w: 0.88, h: 0.54 },
-    // BWC Social
-    { kind: "shower", floor: "superior", x: 13.25, y: 11.6, w: 0.9, h: 0.95 },
-    { kind: "vanity", floor: "superior", x: 12.5, y: 10.75, w: 0.78, h: 0.42 },
-    { kind: "toilet", floor: "superior", x: 13.58, y: 10.82, w: 0.44, h: 0.56 },
+    { kind: "bed-double", floor: "superior", x: 9.0, y: 10.65, w: 1.4, h: 1.9 },
+    { kind: "wardrobe", floor: "superior", x: 8.85, y: 9.9, w: 1.85, h: 0.52 },
+    // Escritório (no lugar do banheiro social)
+    { kind: "desk", floor: "superior", x: 12.35, y: 11.98, w: 1.75, h: 0.54 },
+    {
+      kind: "chair-office",
+      floor: "superior",
+      x: 13.0,
+      y: 11.4,
+      w: 0.46,
+      h: 0.46,
+    },
+    {
+      kind: "bookshelf",
+      floor: "superior",
+      x: 13.85,
+      y: 10.85,
+      w: 0.34,
+      h: 0.98,
+    },
 
     // ================= KITNETS 01–04 =================
     ...buildKitnetFurniture("terreo", false),

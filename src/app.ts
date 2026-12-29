@@ -322,12 +322,16 @@ function hideTooltip(): void {
   hoverTooltip.hidden = true;
 }
 
+const mobileDrawerMq = window.matchMedia("(max-width: 880px)");
+
 function setPanelOpen(open: boolean): void {
-  inspectorPanel.classList.toggle("is-open", open);
-  panelBackdrop.classList.toggle("is-open", open);
-  panelBackdrop.hidden = !open;
-  panelToggleBtn.setAttribute("aria-expanded", String(open));
-  if (!open) {
+  const isMobile = mobileDrawerMq.matches;
+  const shouldOpenSheet = open && isMobile;
+  inspectorPanel.classList.toggle("is-open", shouldOpenSheet);
+  panelBackdrop.classList.toggle("is-open", shouldOpenSheet);
+  panelBackdrop.hidden = !shouldOpenSheet;
+  panelToggleBtn.setAttribute("aria-expanded", String(shouldOpenSheet));
+  if (!shouldOpenSheet) {
     inspectorPanel.style.transform = "";
     inspectorPanel.classList.remove("is-dragging");
   }
@@ -939,7 +943,12 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
-window.addEventListener("resize", updateTransform);
+window.addEventListener("resize", () => {
+  if (!mobileDrawerMq.matches) {
+    setPanelOpen(false);
+  }
+  updateTransform();
+});
 if (typeof ResizeObserver !== "undefined") {
   new ResizeObserver(updateTransform).observe(viewport);
 }

@@ -9,7 +9,7 @@ Planta arquitetônica detalhada, mobiliada e interativa para um **terreno 15 × 
 A rua está posicionada na **parte superior da planta** (Norte/Frente):
 
 - **Casa Principal (2 pavimentos + 2 vagas):** `57,60 m²` por pavimento (`115,20 m²` construídos) + varanda gourmet coberta, deck em cumaru e piscina de raia compacta (`4,00 × 1,75 m`). Sala de estar/jantar integradas, cozinha americana com ilha, lavabo, área de serviço, suíte master com closet, 2 quartos/escritório e banheiro social.
-- **Casa Secundária (2 pavimentos + 1 vaga):** `45,24 m²` por pavimento (`90,48 m²` construídos) + quintal e deck privativos com pergolado e rede. Sala/jantar integrados, cozinha americana com bancada, lavabo, lavanderia compacta, suíte, 2º quarto/escritório e banheiro social.
+- **Casa Secundária (2 pavimentos + 1 vaga):** `45,24 m²` por pavimento (`90,48 m²` construídos) + quintal e deck privativos com pergolado e rede. Sala/jantar integrados, cozinha americana com bancada, lavabo, lavanderia compacta, suíte, 2º quarto e escritório privativo.
 - **4 Kitnets (2 blocos de 2 pavimentos):**
   - **Bloco Kitnet A** (Kitnet 01 térreo + Kitnet 02 superior): `31,20 m²`/unidade (`62,40 m²`).
   - **Bloco Kitnet B** (Kitnet 03 térreo + Kitnet 04 superior): `30,16 m²`/unidade (`60,32 m²`).

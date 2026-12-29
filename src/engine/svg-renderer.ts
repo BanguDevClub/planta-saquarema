@@ -240,8 +240,8 @@ function renderDefs(
     <marker id="arrow-wind" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 8 5 L 0 9 z" fill="${p.wind}" />
     </marker>
-    <marker id="arrow-stair" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M 0 1.5 L 8 5 L 0 8.5" fill="none" stroke="${p.textMuted}" stroke-width="1.6"/>
+    <marker id="arrow-stair" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="${p.accentTeal}"/>
     </marker>
   </defs>`;
 }
@@ -757,11 +757,26 @@ function renderFurniture(
         return `<line x1="${fmt(x)}" y1="${fmt(sy)}" x2="${fmt(x + fw)}" y2="${fmt(sy)}" stroke="${s}" stroke-width="0.8"/>
                 <line x1="${fmt(x + fw + gap)}" y1="${fmt(sy)}" x2="${fmt(x + w)}" y2="${fmt(sy)}" stroke="${s}" stroke-width="0.8"/>`;
       }).join("");
+      const isUpper = item.floor === "superior";
+      // By default ground starts on left flight; flip swaps start/end flights (used on Casa Principal to arrive right at the upper Hall)
+      const startOnRight = item.flip ? !isUpper : isUpper;
+      const startX = startOnRight ? x + fw + gap + fw / 2 : x + fw / 2;
+      const endX = startOnRight ? x + fw / 2 : x + fw + gap + fw / 2;
+      const edgeX1 = startOnRight ? x + fw + gap + 2 : x + 2;
+      const edgeX2 = startOnRight ? x + w - 2 : x + fw - 2;
+      const tag = isUpper ? "DESCE" : "SOBE";
       return `<g>
-        <rect x="${fmt(x)}" y="${fmt(y)}" width="${fmt(w)}" height="${fmt(h)}" fill="${theme === "dark" ? "#2B312E" : "#F4F1EA"}" stroke="${s}" stroke-width="1"/>
-        <rect x="${fmt(x + fw)}" y="${fmt(y)}" width="${fmt(gap)}" height="${fmt(runH)}" fill="${p.wall}" opacity="0.3"/>
+        <rect x="${fmt(x)}" y="${fmt(y)}" width="${fmt(w)}" height="${fmt(h)}" fill="${theme === "dark" ? "#2B312E" : "#F4F1EA"}" stroke="${s}" stroke-width="1.1"/>
+        <rect x="${fmt(x + fw)}" y="${fmt(y)}" width="${fmt(gap)}" height="${fmt(runH)}" fill="${p.wall}" opacity="0.35"/>
         ${lines}
-        <path d="M ${fmt(x + fw / 2)} ${fmt(y + 6)} L ${fmt(x + fw / 2)} ${fmt(y + runH + landingH / 2)} L ${fmt(x + fw + gap + fw / 2)} ${fmt(y + runH + landingH / 2)} L ${fmt(x + fw + gap + fw / 2)} ${fmt(y + 8)}" fill="none" stroke="${p.textMuted}" stroke-width="1" marker-end="url(#arrow-stair)"/>
+        <!-- Entry highlight edge -->
+        <line x1="${fmt(edgeX1)}" y1="${fmt(y + 1)}" x2="${fmt(edgeX2)}" y2="${fmt(y + 1)}" stroke="${p.accentTeal}" stroke-width="3"/>
+        <!-- Clear directional path from entry -->
+        <path d="M ${fmt(startX)} ${fmt(y + 8)} L ${fmt(startX)} ${fmt(y + runH + landingH / 2)} L ${fmt(endX)} ${fmt(y + runH + landingH / 2)} L ${fmt(endX)} ${fmt(y + 11)}" fill="none" stroke="${p.accentTeal}" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#arrow-stair)"/>
+        <circle cx="${fmt(startX)}" cy="${fmt(y + 8)}" r="4.2" fill="${p.accentTeal}" stroke="${p.paper}" stroke-width="1.2"/>
+        <!-- Entry badge -->
+        <rect x="${fmt(startX - 18)}" y="${fmt(y + 15)}" width="36" height="12" rx="3" fill="${p.accentTeal}" opacity="0.95"/>
+        <text x="${fmt(startX)}" y="${fmt(y + 23.8)}" text-anchor="middle" fill="${theme === "dark" ? "#101916" : "#FFFFFF"}" font-family="'JetBrains Mono', monospace" font-size="6.8" font-weight="800" letter-spacing="0.3">${tag}</text>
       </g>`;
     }
 
@@ -772,10 +787,22 @@ function renderFurniture(
         const sy = y + i * stepH;
         return `<line x1="${fmt(x)}" y1="${fmt(sy)}" x2="${fmt(x + w)}" y2="${fmt(sy)}" stroke="${s}" stroke-width="0.8"/>`;
       }).join("");
+      const isUpper = item.floor === "superior";
+      const startY = isUpper ? y + h - 8 : y + 8;
+      const endY = isUpper ? y + 11 : y + h - 11;
+      const entryEdgeY = isUpper ? y + h - 1 : y + 1;
+      const badgeY = isUpper ? y + h - 27 : y + 16;
+      const tag = isUpper ? "DESCE" : "SOBE";
       return `<g>
-        <rect x="${fmt(x)}" y="${fmt(y)}" width="${fmt(w)}" height="${fmt(h)}" fill="${theme === "dark" ? "#2B312E" : "#F4F1EA"}" stroke="${s}" stroke-width="1"/>
+        <rect x="${fmt(x)}" y="${fmt(y)}" width="${fmt(w)}" height="${fmt(h)}" fill="${theme === "dark" ? "#2B312E" : "#F4F1EA"}" stroke="${s}" stroke-width="1.1"/>
         ${lines}
-        <line x1="${fmt(x + w / 2)}" y1="${fmt(y + h - 6)}" x2="${fmt(x + w / 2)}" y2="${fmt(y + 8)}" stroke="${p.textMuted}" stroke-width="1.1" marker-end="url(#arrow-stair)"/>
+        <!-- Entry highlight edge -->
+        <line x1="${fmt(x + 2)}" y1="${fmt(entryEdgeY)}" x2="${fmt(x + w - 2)}" y2="${fmt(entryEdgeY)}" stroke="${p.accentTeal}" stroke-width="3"/>
+        <line x1="${fmt(x + w / 2)}" y1="${fmt(startY)}" x2="${fmt(x + w / 2)}" y2="${fmt(endY)}" stroke="${p.accentTeal}" stroke-width="1.9" marker-end="url(#arrow-stair)"/>
+        <circle cx="${fmt(x + w / 2)}" cy="${fmt(startY)}" r="4.2" fill="${p.accentTeal}" stroke="${p.paper}" stroke-width="1.2"/>
+        <!-- Entry badge -->
+        <rect x="${fmt(x + w / 2 - 19)}" y="${fmt(badgeY)}" width="38" height="12" rx="3" fill="${p.accentTeal}" opacity="0.95"/>
+        <text x="${fmt(x + w / 2)}" y="${fmt(badgeY + 8.8)}" text-anchor="middle" fill="${theme === "dark" ? "#101916" : "#FFFFFF"}" font-family="'JetBrains Mono', monospace" font-size="6.8" font-weight="800" letter-spacing="0.3">${tag}</text>
       </g>`;
     }
 

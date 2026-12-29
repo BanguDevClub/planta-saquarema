@@ -301,6 +301,8 @@ html[data-theme="dark"] .repo-btn {
 /* Interactive SVG elements */
 .interactive-room {
   cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
   transition:
     fill 160ms ease,
     opacity 160ms ease,
@@ -326,6 +328,8 @@ html[data-theme="dark"] .interactive-room:hover {
 
 .exterior-zone {
   cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
   transition: opacity 150ms ease;
 }
 
@@ -970,6 +974,7 @@ html[data-theme="dark"] .botanical-item strong {
 }
 
 .panel-backdrop {
+  display: none;
   position: fixed;
   inset: 0;
   background: rgba(15, 20, 17, 0.36);
@@ -1070,6 +1075,9 @@ html[data-theme="dark"] .botanical-item strong {
 @media (max-width: 880px) {
   .workspace {
     grid-template-columns: 1fr;
+  }
+  .panel-backdrop.is-open {
+    display: block;
   }
   .inspector-panel {
     position: fixed;

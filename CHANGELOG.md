@@ -4,6 +4,27 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.1.0] - 2026-12-29
+
+### Adicionado
+
+- Sinalização explícita de entrada nas escadas (`stairs-u` e `stairs-straight`) com borda destacada, marcador circular no primeiro degrau, seta preenchida de alto contraste e selos `SOBE` (térreo) / `DESCE` (2º pavimento).
+- Propriedade opcional `flip` em `FurnitureItem` para inverter os lances de entrada e chegada em escadas em U.
+- **Escritório** (`3,99 m²`) no lugar do banheiro social do 2º pavimento da **Casa Secundária**, mobiliado com escrivaninha ampla, cadeira ergonômica e estante, com acesso pelo Quarto 02 e janela padrão leste.
+- Portas de entrada das áreas de serviço (`Serv.`, `0,68 m`) nas **4 kitnets** (Blocos A e B, térreo e 2º pavimento), espelhadas e abrindo para a circulação livre sem colisão com mobiliário.
+
+### Alterado
+
+- **Casa Principal (térreo):** removida a parede interna norte da escada (`y = 9,05 m`) para deixar a entrada da subida aberta e integrada dentro de casa pela Sala de Jantar, mantendo o cobogó lateral apenas para ventilação e iluminação natural.
+- **Casa Principal (2º pav.):** escada em U invertida (`flip: true`) e abertura criada na parede do Hall Íntimo (`x = 4,10 m`) para chegada direta ao hall.
+- **Casa Secundária (térreo e 2º pav.):** abertas as passagens da escada nos dois pavimentos, fechada totalmente a parede entre a Suíte e a Escada no 2º andar e reorganizado o Hall Superior (`5,61 m²`) para receber a escada e distribuir acesso privativo à **Suíte** (`10,20 m²`), **BWC Sup.** (`3,57 m²`) e **Quarto 02** (`9,69 m²`); escada reta alinhada com `3,40 m` nos dois andares.
+- Atualizada a descrição da **Casa Secundária** em `src/data/plan.ts` e `README.md` para refletir o escritório no pavimento superior.
+
+### Corrigido
+
+- Corrigido o bug no layout desktop em que clicar em um cômodo ou área externa exibia o `.panel-backdrop` escuro/azulado cobrindo a tela inteira (agora restrito ao breakpoint mobile/tablet `<= 880px` no CSS e via `matchMedia` em `src/app.ts`, fechando automaticamente ao redimensionar para desktop).
+- Removido o contorno azul padrão do navegador (`outline: none` e `-webkit-tap-highlight-color: transparent`) em ambientes e zonas SVG interativos.
+
 ## [1.0.0] - 2026-12-28
 
 ### Adicionado
