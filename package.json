@@ -25,6 +25,7 @@
     "check:plan": "bun run ./scripts/validate-plan.ts",
     "stats": "bun run ./scripts/stats.ts",
     "export:svg": "bun run ./scripts/export-svg.ts",
+    "seo:assets": "bun run ./scripts/generate-seo-assets.ts",
     "validate": "bun run ./scripts/validate.ts",
     "clean": "bun run ./scripts/clean.ts",
     "reinstall": "bun run ./scripts/reinstall.ts"

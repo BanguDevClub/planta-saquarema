@@ -1,8 +1,9 @@
-import { rmSync } from "node:fs";
+import { cpSync, existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
 const root = join(import.meta.dir, "..");
 const distDir = join(root, "dist");
+const publicDir = join(root, "public");
 
 rmSync(distDir, { recursive: true, force: true });
 
@@ -25,6 +26,11 @@ if (!result.success) {
     console.error(log);
   }
   process.exit(1);
+}
+
+if (existsSync(publicDir)) {
+  cpSync(publicDir, distDir, { recursive: true });
+  console.log("Ativos públicos copiados de public/ para dist/.");
 }
 
 console.log(
