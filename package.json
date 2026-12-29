@@ -1,0 +1,35 @@
+{
+  "name": "planta-saquarema",
+  "version": "1.0.0",
+  "description": "Planta arquitetônica detalhada, mobiliada e interativa para terreno 15×25 m em Saquarema, RJ.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BanguDevClub/planta-saquarema.git"
+  },
+  "homepage": "https://github.com/BanguDevClub/planta-saquarema",
+  "scripts": {
+    "dev": "bun --hot ./src/server.ts",
+    "start": "bun run ./scripts/start.ts",
+    "build": "bun run ./scripts/build.ts",
+    "preview": "bun run ./scripts/preview.ts",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "audit": "bun audit",
+    "outdated": "bun outdated",
+    "lint": "bun lint",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
+    "typecheck": "bun check",
+    "check:plan": "bun run ./scripts/validate-plan.ts",
+    "stats": "bun run ./scripts/stats.ts",
+    "export:svg": "bun run ./scripts/export-svg.ts",
+    "validate": "bun run ./scripts/validate.ts",
+    "clean": "bun run ./scripts/clean.ts",
+    "reinstall": "bun run ./scripts/reinstall.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}
