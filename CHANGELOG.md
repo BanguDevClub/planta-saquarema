@@ -4,6 +4,23 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.3.0] - 2026-12-30
+
+### Adicionado
+
+- **Caixas d'água cobertas na vista `Cobertura`**: abrigo técnico em platibanda com reservatórios de **3.000 L** na **Casa Principal**, **2.000 L** na **Casa Secundária** e **2.000 L** em cada bloco de kitnet (**Kitnet A** e **Kitnet B** — `9.000 L` elevados no total).
+- Propriedade `waterTankLiters` em `BuildingDef` e resumo de reservação elevada em `scripts/stats.ts`.
+- Novos testes automatizados validando portas livres dos Quartos 02 e 03 no Hall Íntimo, 4 placas FV por kitnet (`20` no total) e renderização das caixas d'água cobertas na cobertura.
+
+### Alterado
+
+- **Kitnets com 4 placas fotovoltaicas na cobertura**: `kitnetA` e `kitnetB` atualizados de `3` para `4` módulos cada (total de **`20` painéis FV** no conjunto).
+- Atualizada referência em `src/data/techniques.ts` para `20 painéis fotovoltaicos` e `9.000 L` de reservação elevada.
+
+### Corrigido
+
+- **Acesso ao Quarto 03 (e Quarto 02) no 2º pavimento da Casa Principal**: ampliado o **Hall Íntimo** (`x = 2,45..4,10 m`, `1,65 m` de largura), realocada a divisória dos quartos para `x = 3,28 m` e reposicionadas as duas portas (`0,72 m`) inteiramente dentro do hall, eliminando a parede do corredor (`x = 4,10 m`) que caía no meio da entrada do Quarto 03.
+
 ## [1.2.1] - 2026-12-30
 
 ### Alterado

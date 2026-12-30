@@ -255,6 +255,7 @@ export const MASTER_PLAN: MasterPlan = {
       roofLabel: "Laje + Telha Termoacústica (i=8%)",
       hasSolarPanels: true,
       solarPanelCount: 8,
+      waterTankLiters: 3000,
     },
     {
       id: "secundaria",
@@ -272,6 +273,7 @@ export const MASTER_PLAN: MasterPlan = {
       roofLabel: "Laje + Telha Termoacústica (i=8%)",
       hasSolarPanels: true,
       solarPanelCount: 4,
+      waterTankLiters: 2000,
     },
     {
       id: "kitnetA",
@@ -288,7 +290,8 @@ export const MASTER_PLAN: MasterPlan = {
       accent: "#4F6D8A",
       roofLabel: "Cobertura Platibanda + Calha",
       hasSolarPanels: true,
-      solarPanelCount: 3,
+      solarPanelCount: 4,
+      waterTankLiters: 2000,
     },
     {
       id: "kitnetB",
@@ -305,7 +308,8 @@ export const MASTER_PLAN: MasterPlan = {
       accent: "#4F6D8A",
       roofLabel: "Cobertura Platibanda + Calha",
       hasSolarPanels: true,
-      solarPanelCount: 3,
+      solarPanelCount: 4,
+      waterTankLiters: 2000,
     },
   ],
 
@@ -550,10 +554,10 @@ export const MASTER_PLAN: MasterPlan = {
       unitLabel: "Casa Principal",
       x: 0.75,
       y: 9.05,
-      w: 2.1,
+      w: 1.7,
       h: 2.5,
       description: "Banheiro social completo atendendo os quartos 02 e 03.",
-      ventilation: "Janela basculante na face oeste.",
+      ventilation: "Janela basculante na face leste.",
       highlights: ["Prumada hidráulica otimizada", "Box em vidro temperado"],
       furnitureList: ["Box chuveiro", "Bancada com cuba", "Bacia sanitária"],
     },
@@ -565,14 +569,17 @@ export const MASTER_PLAN: MasterPlan = {
       shortLabel: "Hall",
       category: "circulacao",
       unitLabel: "Casa Principal",
-      x: 2.85,
+      x: 2.45,
       y: 9.05,
-      w: 1.25,
+      w: 1.65,
       h: 2.5,
       description:
-        "Circulação mínima e iluminada distribuindo o acesso aos três dormitórios.",
+        "Circulação iluminada com largura ampla para distribuir o acesso livre aos três dormitórios e ao banheiro social.",
       ventilation: "Recebe brisa natural vinda da parede de cobogó da escada.",
-      highlights: ["Área perdida mínima", "Iluminação natural constante"],
+      highlights: [
+        "Portas livres dos quartos 02 e 03",
+        "Iluminação natural constante",
+      ],
       furnitureList: ["Acesso integrado"],
       hideAreaLabel: true,
     },
@@ -605,13 +612,17 @@ export const MASTER_PLAN: MasterPlan = {
       unitLabel: "Casa Principal",
       x: 0.75,
       y: 11.55,
-      w: 2.85,
+      w: 2.53,
       h: 2.9,
       description:
         "Quarto confortável com vista para o deck da piscina e jardim privativo.",
       ventilation: "Janela ampla voltada para o pátio verde.",
-      highlights: ["Cama casal", "Guarda-roupa embutido", "Bancada de estudo"],
-      furnitureList: ["Cama casal", "Guarda-roupa", "Escrivaninha"],
+      highlights: [
+        "Cama casal",
+        "Guarda-roupa embutido",
+        "Acesso livre pelo hall",
+      ],
+      furnitureList: ["Cama casal", "Criado-mudo", "Guarda-roupa"],
     },
     {
       id: "p-s-quarto3",
@@ -621,9 +632,9 @@ export const MASTER_PLAN: MasterPlan = {
       shortLabel: "Quarto 03",
       category: "intimo",
       unitLabel: "Casa Principal",
-      x: 3.6,
+      x: 3.28,
       y: 11.55,
-      w: 2.85,
+      w: 3.17,
       h: 2.9,
       description:
         "Dormitório reversível para hóspedes ou home office silencioso com vista para o verde.",
@@ -1055,9 +1066,9 @@ export const MASTER_PLAN: MasterPlan = {
         kind: "internal",
       },
       {
-        x1: 2.85,
+        x1: 2.45,
         y1: 9.05,
-        x2: 2.85,
+        x2: 2.45,
         y2: 11.55,
         thickness: 0.12,
         kind: "internal",
@@ -1079,9 +1090,9 @@ export const MASTER_PLAN: MasterPlan = {
         kind: "internal",
       },
       {
-        x1: 3.6,
+        x1: 3.28,
         y1: 11.55,
-        x2: 3.6,
+        x2: 3.28,
         y2: 14.45,
         thickness: 0.12,
         kind: "internal",
@@ -1267,13 +1278,13 @@ export const MASTER_PLAN: MasterPlan = {
     ],
 
     superior: [
-      // Casa Principal upper doors
+      // Casa Principal upper doors (Quarto 02 e Quarto 03 abrem 100% dentro do Hall Íntimo x=2.45..4.10)
       { x: 3.15, y: 9.05, width: 0.8, orientation: "h", swing: "ne" },
       { x: 4.5, y: 5.65, width: 0.8, orientation: "v", swing: "se" },
       { x: 5.1, y: 7.05, width: 0.7, orientation: "h", swing: "se" },
-      { x: 2.85, y: 10.1, width: 0.7, orientation: "v", swing: "nw" },
-      { x: 2.65, y: 11.55, width: 0.8, orientation: "h", swing: "sw" },
-      { x: 3.75, y: 11.55, width: 0.8, orientation: "h", swing: "se" },
+      { x: 2.45, y: 10.1, width: 0.7, orientation: "v", swing: "nw" },
+      { x: 2.48, y: 11.55, width: 0.72, orientation: "h", swing: "sw" },
+      { x: 3.34, y: 11.55, width: 0.72, orientation: "h", swing: "se" },
 
       // Casa Secundária upper doors
       { x: 11.2, y: 8.15, width: 0.8, orientation: "h", swing: "ne" },
@@ -1516,10 +1527,10 @@ export const MASTER_PLAN: MasterPlan = {
     { kind: "shower", floor: "superior", x: 5.45, y: 7.15, w: 0.92, h: 1.15 },
     { kind: "vanity", floor: "superior", x: 4.6, y: 8.42, w: 1.25, h: 0.48 },
     { kind: "toilet", floor: "superior", x: 4.65, y: 7.22, w: 0.44, h: 0.62 },
-    // Bath social
-    { kind: "shower", floor: "superior", x: 0.85, y: 9.15, w: 0.95, h: 1.15 },
-    { kind: "vanity", floor: "superior", x: 1.9, y: 9.18, w: 0.82, h: 0.46 },
-    { kind: "toilet", floor: "superior", x: 0.95, y: 10.68, w: 0.44, h: 0.62 },
+    // Bath social (x: 0.75..2.45)
+    { kind: "shower", floor: "superior", x: 0.85, y: 9.15, w: 0.88, h: 1.05 },
+    { kind: "vanity", floor: "superior", x: 1.78, y: 9.15, w: 0.6, h: 0.44 },
+    { kind: "toilet", floor: "superior", x: 0.9, y: 10.75, w: 0.44, h: 0.6 },
     // Stair landing
     {
       kind: "stairs-u",
@@ -1530,25 +1541,32 @@ export const MASTER_PLAN: MasterPlan = {
       h: 2.2,
       flip: true,
     },
-    // Quarto 02
-    { kind: "bed-double", floor: "superior", x: 0.95, y: 12.4, w: 1.4, h: 1.9 },
+    // Quarto 02 (x: 0.75..3.28)
+    {
+      kind: "bed-double",
+      floor: "superior",
+      x: 0.9,
+      y: 12.4,
+      w: 1.38,
+      h: 1.88,
+    },
     {
       kind: "nightstand",
       floor: "superior",
-      x: 2.42,
-      y: 13.85,
-      w: 0.4,
-      h: 0.4,
+      x: 2.34,
+      y: 13.86,
+      w: 0.36,
+      h: 0.36,
     },
     {
       kind: "wardrobe",
       floor: "superior",
-      x: 2.95,
-      y: 12.15,
-      w: 0.55,
-      h: 1.55,
+      x: 2.74,
+      y: 12.4,
+      w: 0.48,
+      h: 1.5,
     },
-    // Quarto 03 / Home Office
+    // Quarto 03 / Home Office (x: 3.28..6.45)
     {
       kind: "bed-single",
       floor: "superior",
@@ -1569,9 +1587,9 @@ export const MASTER_PLAN: MasterPlan = {
     {
       kind: "bookshelf",
       floor: "superior",
-      x: 3.72,
-      y: 12.0,
-      w: 0.35,
+      x: 3.36,
+      y: 12.4,
+      w: 0.34,
       h: 1.25,
     },
 

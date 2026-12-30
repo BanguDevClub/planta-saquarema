@@ -32,6 +32,7 @@ export interface BuildingDef extends Rect {
   roofLabel: string;
   hasSolarPanels: boolean;
   solarPanelCount: number;
+  waterTankLiters: number;
 }
 
 export interface RoomDef extends Rect {

@@ -124,6 +124,54 @@ describe("Planta Saquarema — Invariantes Arquitetônicos", () => {
     }
   });
 
+  test("portas dos quartos 02 e 03 da Casa Principal abrem livres dentro do Hall Íntimo", () => {
+    const hall = MASTER_PLAN.rooms.find((r) => r.id === "p-s-hall")!;
+    const q2Door = MASTER_PLAN.doors.superior.find(
+      (d) => d.y === 11.55 && d.orientation === "h" && d.swing === "sw",
+    );
+    const q3Door = MASTER_PLAN.doors.superior.find(
+      (d) => d.y === 11.55 && d.orientation === "h" && d.swing === "se",
+    );
+    expect(q2Door).toBeDefined();
+    expect(q3Door).toBeDefined();
+    expect(q2Door!.x).toBeGreaterThanOrEqual(hall.x);
+    expect(q2Door!.x + q2Door!.width).toBeLessThanOrEqual(hall.x + hall.w);
+    expect(q3Door!.x).toBeGreaterThanOrEqual(hall.x);
+    expect(q3Door!.x + q3Door!.width).toBeLessThanOrEqual(hall.x + hall.w);
+    // Wall dividing hall & stair (x=4.1) must not cross Quarto 03 door
+    expect(q3Door!.x + q3Door!.width).toBeLessThan(4.1);
+  });
+
+  test("cobertura inclui 4 placas FV por kitnet e caixas d'água cobertas corretas", () => {
+    const byId = new Map(MASTER_PLAN.buildings.map((b) => [b.id, b]));
+    expect(byId.get("kitnetA")?.solarPanelCount).toBe(4);
+    expect(byId.get("kitnetB")?.solarPanelCount).toBe(4);
+    expect(
+      MASTER_PLAN.buildings.reduce((s, b) => s + b.solarPanelCount, 0),
+    ).toBe(20);
+    expect(byId.get("principal")?.waterTankLiters).toBe(3000);
+    expect(byId.get("secundaria")?.waterTankLiters).toBe(2000);
+    expect(byId.get("kitnetA")?.waterTankLiters).toBe(2000);
+    expect(byId.get("kitnetB")?.waterTankLiters).toBe(2000);
+
+    const svgCob = renderMasterPlanSVG(MASTER_PLAN, {
+      view: "cobertura",
+      layers: {
+        furniture: true,
+        dimensions: true,
+        landscaping: true,
+        labels: true,
+        bioclimatic: true,
+        grid: false,
+        zones: false,
+      },
+      theme: "light",
+    });
+    expect(svgCob).toContain("3.000 L");
+    expect(svgCob).toContain("2.000 L");
+    expect(svgCob).toContain("roof-water-tank");
+  });
+
   test("todas as 4 vistas renderizam SVG válido com rua Sul 180° e legenda", () => {
     const layers = {
       furniture: true,

@@ -1211,6 +1211,7 @@ function renderRoofBuilding(
   b: BuildingDef,
   p: ReturnType<typeof getPalette>,
   view: "implantacao" | "cobertura",
+  theme: "light" | "dark",
 ): string {
   const x = mx(b.x);
   const y = my(b.y);
@@ -1237,6 +1238,32 @@ function renderRoofBuilding(
         })()
       : "";
 
+  // Covered elevated water tank enclosure on cobertura view
+  const waterTank =
+    view === "cobertura" && b.waterTankLiters > 0
+      ? (() => {
+          const isKitnet = b.id.startsWith("kitnet");
+          const tw = b.waterTankLiters >= 3000 ? 132 : 116;
+          const th = isKitnet ? 62 : 70;
+          const tx = x + (w - tw) / 2;
+          const ty =
+            b.id === "principal" ? y + 206 : isKitnet ? y + 104 : y + 132;
+          const litLabel = `${b.waterTankLiters.toLocaleString("pt-BR")} L`;
+          const r = isKitnet ? 16 : 19;
+          return `<g class="roof-water-tank">
+            <!-- Protective covered masonry shelter / platibanda -->
+            <rect x="${fmt(tx)}" y="${fmt(ty)}" width="${tw}" height="${th}" rx="5" fill="${theme === "dark" ? "#263236" : "#E5ECEB"}" stroke="${p.wall}" stroke-width="1.6"/>
+            <rect x="${fmt(tx + 4)}" y="${fmt(ty + 4)}" width="${tw - 8}" height="${th - 8}" rx="3" fill="none" stroke="${p.glass}" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.72"/>
+            <!-- Tank silhouette underneath cover -->
+            <circle cx="${fmt(tx + r + 11)}" cy="${fmt(ty + th / 2)}" r="${r}" fill="rgba(43,121,168,0.22)" stroke="${p.glass}" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <circle cx="${fmt(tx + r + 11)}" cy="${fmt(ty + th / 2)}" r="${fmt(r * 0.42)}" fill="${p.glass}" opacity="0.4"/>
+            <text x="${fmt(tx + r * 2 + 20)}" y="${fmt(ty + th / 2 - 8)}" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="6.4" font-weight="700">CX. D&apos;ÁGUA</text>
+            <text x="${fmt(tx + r * 2 + 20)}" y="${fmt(ty + th / 2 + 2)}" fill="${p.glass}" font-family="'JetBrains Mono', monospace" font-size="6.2" font-weight="600">COBERTA</text>
+            <text x="${fmt(tx + r * 2 + 20)}" y="${fmt(ty + th / 2 + 14)}" fill="${p.textPrimary}" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="800">${escapeXml(litLabel)}</text>
+          </g>`;
+        })()
+      : "";
+
   return `
   <g class="roof-building" data-building-id="${b.id}" filter="url(#filt-shadow)">
     <rect x="${fmt(x)}" y="${fmt(y)}" width="${fmt(w)}" height="${fmt(h)}" fill="${b.id.startsWith("kitnet") ? p.roofAlt : "url(#pat-roof-lines)"}" stroke="${p.wall}" stroke-width="2.6"/>
@@ -1249,6 +1276,7 @@ function renderRoofBuilding(
     <!-- Accent edge stripe -->
     <rect x="${fmt(x)}" y="${fmt(y)}" width="${fmt(w)}" height="7" fill="${b.accent}" opacity="0.82"/>
     ${solar}
+    ${waterTank}
     <!-- Label plaque -->
     <g transform="translate(${fmt(x + w / 2)} ${fmt(view === "cobertura" ? y + h - 42 : y + h / 2)})">
       <rect x="-106" y="-23" width="212" height="46" rx="6" fill="${p.paper}" stroke="${b.accent}" stroke-width="1.6" opacity="0.95"/>
@@ -1423,7 +1451,7 @@ export function renderMasterPlanSVG(
       ${layers.labels ? renderRoomLabels(activeRooms, p) : ""}
       `
       : `
-      ${plan.buildings.map((b) => renderRoofBuilding(b, p, view)).join("")}
+      ${plan.buildings.map((b) => renderRoofBuilding(b, p, view, theme)).join("")}
       ${cisternSvg}
       `
   }

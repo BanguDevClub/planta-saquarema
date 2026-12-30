@@ -64,7 +64,7 @@ export const TECHNIQUES: TechniqueItem[] = [
     description:
       "Lajes técnicas com beirais de proteção abrigam módulos fotovoltaicos orientados diretamente para a face Norte (fundos, maior insolação no Hemisfério Sul) e conduzem a água da chuva para cisterna enterrada de 5.000 L voltada para rega do jardim e lavagens externas.",
     application:
-      "18 painéis fotovoltaicos estimados + cisterna sob o jardim lateral.",
+      "20 painéis fotovoltaicos estimados + caixas d'água cobertas (9.000 L no total) + cisterna sob o jardim lateral.",
     tag: "Eficiência",
   },
   {
