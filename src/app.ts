@@ -1,3 +1,9 @@
+import {
+  type DashboardFilterState,
+  defaultDashboardState,
+  exportRoomsCsv,
+  renderDashboardView,
+} from "./dashboard.ts";
 import { MASTER_PLAN } from "./data/plan.ts";
 import { BOTANICAL_PALETTE, TECHNIQUES } from "./data/techniques.ts";
 import type {
@@ -6,6 +12,7 @@ import type {
   LayerState,
   UnitFocus,
 } from "./data/types.ts";
+import { computePlanAnalytics } from "./engine/analytics.ts";
 import {
   computeBuildingSummaries,
   computeUrbanIndices,
@@ -21,10 +28,12 @@ import {
   SVG_SCALE,
 } from "./engine/svg-renderer.ts";
 
+type AppMode = "plan" | "dashboard";
 type PanelTab = "inspetor" | "areas" | "tecnicas";
 type AreaFilter = "all" | BuildingId;
 
 interface AppState {
+  mode: AppMode;
   view: FloorView;
   tab: PanelTab;
   areaFilter: AreaFilter;
@@ -36,6 +45,7 @@ interface AppState {
   zoom: number;
   tx: number;
   ty: number;
+  dashFilters: DashboardFilterState;
 }
 
 const savedTheme = (() => {
@@ -49,6 +59,7 @@ const savedTheme = (() => {
 })();
 
 const state: AppState = {
+  mode: "plan",
   view: "terreo",
   tab: "inspetor",
   areaFilter: "all",
@@ -68,13 +79,25 @@ const state: AppState = {
   zoom: 1,
   tx: 0,
   ty: 0,
+  dashFilters: defaultDashboardState(),
 };
 
 const indices = computeUrbanIndices(MASTER_PLAN);
 const buildingSummaries = computeBuildingSummaries(MASTER_PLAN);
+const anualAnalytics = computePlanAnalytics(MASTER_PLAN, "anual");
 const fullVb = getFullViewBox(MASTER_PLAN);
 
 // DOM references
+const planWorkspace = document.getElementById("plan-workspace") as HTMLElement;
+const planViewSwitcher = document.getElementById(
+  "plan-view-switcher",
+) as HTMLElement;
+const exportMenuWrap = document.getElementById(
+  "export-menu-wrap",
+) as HTMLElement;
+const dashboardScreen = document.getElementById(
+  "dashboard-screen",
+) as HTMLElement;
 const svgHost = document.getElementById("svg-host") as HTMLElement;
 const viewport = document.getElementById("canvas-viewport") as HTMLElement;
 const panelBody = document.getElementById("panel-body") as HTMLElement;
@@ -377,6 +400,7 @@ function renderInspectorTab(): string {
       const building = MASTER_PLAN.buildings.find(
         (b) => b.id === room.buildingId,
       );
+      const roomStats = anualAnalytics.rooms.find((r) => r.room.id === room.id);
       const siblingRooms = MASTER_PLAN.rooms.filter(
         (r) =>
           r.buildingId === room.buildingId &&
@@ -392,7 +416,24 @@ function renderInspectorTab(): string {
             <span class="pill">${formatArea(rectArea(room))}</span>
             <span class="pill">${formatMeters(room.w)} × ${formatMeters(room.h)}</span>
             ${building ? `<span class="pill">${building.floors} pav.</span>` : ""}
+            ${roomStats ? `<span class="pill">${roomStats.thermal.totalBtu.toLocaleString("pt-BR")} BTU/h</span>` : ""}
           </div>
+          ${
+            roomStats
+              ? `<div class="kpi-grid">
+                  <div class="kpi-card">
+                    <div class="kpi-label">Carga Térmica</div>
+                    <div class="kpi-value">${roomStats.thermal.totalBtu.toLocaleString("pt-BR")}</div>
+                    <div class="kpi-sub">${roomStats.btuPerM2} BTU/m² · Sol: ${roomStats.thermal.solarWindowsBtu.toLocaleString("pt-BR")}</div>
+                  </div>
+                  <div class="kpi-card">
+                    <div class="kpi-label">A/C Sugerido</div>
+                    <div class="kpi-value">${roomStats.recommendedAcBtu ? `${roomStats.recommendedAcBtu.toLocaleString("pt-BR")}` : "N/A"}</div>
+                    <div class="kpi-sub">${roomStats.recommendedAcBtu ? `BTU/h · ~${roomStats.estAcKwhMonth} kWh/mês` : "Ambiente não climatizado"}</div>
+                  </div>
+                </div>`
+              : ""
+          }
           <p class="detail-desc">${escapeHtml(room.description)}</p>
           <div class="section-heading">Ventilação & Luz Natural</div>
           <p class="detail-desc">${escapeHtml(room.ventilation)}</p>
@@ -501,7 +542,7 @@ function renderInspectorTab(): string {
     <div class="detail-card">
       <div class="section-heading" style="margin-top:0">Atalhos rápidos</div>
       <p class="detail-desc">
-        Use <strong>1–4</strong> para trocar pavimentos, <strong>L</strong> para legenda, <strong>arraste</strong> para mover, <strong>scroll</strong> para zoom, <strong>0</strong> para ajustar à tela e <strong>T</strong> para modo noturno.
+        Use <strong>1–4</strong> para trocar pavimentos, <strong>D</strong> para Dashboard, <strong>L</strong> para legenda, <strong>arraste</strong> para mover, <strong>scroll</strong> para zoom, <strong>0</strong> para ajustar e <strong>T</strong> para tema.
       </p>
     </div>
   `;
@@ -782,10 +823,89 @@ document.querySelectorAll<HTMLButtonElement>(".panel-tab").forEach((btn) => {
   });
 });
 
+function setMode(next: AppMode): void {
+  state.mode = next;
+  const isDash = next === "dashboard";
+  planWorkspace.hidden = isDash;
+  planViewSwitcher.hidden = isDash;
+  exportMenuWrap.hidden = isDash;
+  dashboardScreen.hidden = !isDash;
+  setExportMenuOpen(false);
+  setLegendOpen(false);
+  hideTooltip();
+
+  document.querySelectorAll<HTMLButtonElement>(".mode-btn").forEach((btn) => {
+    const active = btn.dataset.mode === next;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+
+  if (isDash) {
+    renderDashboard();
+  } else {
+    updateTransform();
+  }
+}
+
+function renderDashboard(): void {
+  renderDashboardView(dashboardScreen, state.dashFilters, state.theme, {
+    onFilterChange: (patch) => {
+      const keepSearchFocus =
+        "search" in patch &&
+        Object.keys(patch).length === 1 &&
+        document.activeElement?.id === "dash-search";
+      const selStart = keepSearchFocus
+        ? (document.activeElement as HTMLInputElement).selectionStart
+        : null;
+      state.dashFilters = { ...state.dashFilters, ...patch };
+      renderDashboard();
+      if (keepSearchFocus) {
+        const input =
+          dashboardScreen.querySelector<HTMLInputElement>("#dash-search");
+        if (input) {
+          input.focus();
+          if (selStart !== null) input.setSelectionRange(selStart, selStart);
+        }
+      }
+    },
+    onResetFilters: () => {
+      state.dashFilters = {
+        ...defaultDashboardState(),
+        scenario: state.dashFilters.scenario,
+      };
+      renderDashboard();
+    },
+    onJumpToRoom: (roomId, floor) => {
+      setMode("plan");
+      state.view = floor;
+      syncViewButtons();
+      selectRoom(roomId);
+      const room = getRoomById(MASTER_PLAN, roomId);
+      if (room) focusUnit(room.buildingId);
+    },
+    onExportCsv: () => exportRoomsCsv(state.dashFilters),
+    showTip: (e, text) => {
+      hoverTooltip.innerHTML = `<span class="tt-meta">${escapeHtml(text)}</span>`;
+      hoverTooltip.hidden = false;
+      positionTooltip(e);
+    },
+    moveTip: positionTooltip,
+    hideTip: hideTooltip,
+  });
+}
+
+document.querySelectorAll<HTMLButtonElement>(".mode-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const mode = btn.dataset.mode as AppMode | undefined;
+    if (mode) setMode(mode);
+  });
+});
+
 document.getElementById("btn-theme")?.addEventListener("click", () => {
   state.theme = state.theme === "light" ? "dark" : "light";
   applyTheme();
   renderSvg();
+  if (state.mode === "dashboard") renderDashboard();
 });
 
 exportToggleBtn.addEventListener("click", (e) => {
@@ -1041,8 +1161,11 @@ window.addEventListener("keydown", (e) => {
     state.theme = state.theme === "light" ? "dark" : "light";
     applyTheme();
     renderSvg();
+    if (state.mode === "dashboard") renderDashboard();
+  } else if (e.key.toLowerCase() === "d") {
+    setMode(state.mode === "dashboard" ? "plan" : "dashboard");
   } else if (e.key.toLowerCase() === "l") {
-    setLegendOpen(Boolean(legendPopover.hidden));
+    if (state.mode === "plan") setLegendOpen(Boolean(legendPopover.hidden));
   } else if (e.key === "Escape") {
     state.selectedRoomId = null;
     state.selectedZoneId = null;

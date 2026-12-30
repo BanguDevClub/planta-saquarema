@@ -29,6 +29,7 @@ A rua está posicionada na **parte superior da planta** (`Sul 180°`, frente pra
 
 ## Funcionalidades Interativas
 
+- **Tela `Dashboard` (atalho `D`):** painel analítico interativo com filtros (imóvel, pavimento, categoria, busca e cenário **`Verão` / `Anual` / `Inverno`**), **5 gráficos SVG próprios**, exportação **CSV** e todas as propriedades de cada imóvel e cômodo (**BTU/h** por fonte de calor, **A/C Inverter sugerido**, geração solar FV em **kWh/mês**, consumo estimado de energia e água, reserva elevada em litros e autonomia em dias).
 - **4 visualizações técnicas:** `Implantação`, `Térreo`, `2º Pavimento` e `Cobertura / Solar`.
 - **Motor vetorial SVG 1:1:** nítido em qualquer nível de zoom, com pan (arraste), zoom por scroll ou botões e barra de escala dinâmica.
 - **Camadas configuráveis:** Mobiliário, Cotas, Paisagismo, Rótulos & Áreas, Vento & Sol, Grade 1 m e Setores.

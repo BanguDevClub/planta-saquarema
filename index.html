@@ -172,8 +172,32 @@
           </div>
         </div>
 
+        <!-- Mode Switcher (Planta vs Dashboard) -->
+        <div class="mode-switcher" role="tablist" aria-label="Modo de exibição">
+          <button
+            type="button"
+            class="mode-btn is-active"
+            data-mode="plan"
+            role="tab"
+            aria-selected="true"
+          >
+            Planta
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            data-mode="dashboard"
+            role="tab"
+            aria-selected="false"
+            title="Abrir Dashboard (D)"
+          >
+            Dashboard
+          </button>
+        </div>
+
         <!-- Floor / View Segmented Control -->
         <nav
+          id="plan-view-switcher"
           class="view-switcher"
           role="tablist"
           aria-label="Selecionar visualização da planta"
@@ -252,7 +276,7 @@
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
             </svg>
           </button>
-          <div class="export-menu-wrap">
+          <div id="export-menu-wrap" class="export-menu-wrap">
             <button
               type="button"
               id="btn-export-toggle"
@@ -340,7 +364,7 @@
       </header>
 
       <!-- Main Split Workspace -->
-      <main class="workspace">
+      <main id="plan-workspace" class="workspace">
         <!-- Interactive Vector Canvas Viewport -->
         <section
           class="canvas-stage"
@@ -622,6 +646,14 @@
           </footer>
         </aside>
       </main>
+
+      <!-- Full-screen Interactive Analytics Dashboard -->
+      <section
+        id="dashboard-screen"
+        class="dashboard-screen"
+        aria-label="Dashboard de engenharia, energia, água e carga térmica"
+        hidden
+      ></section>
     </div>
   </body>
 </html>

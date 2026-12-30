@@ -4,6 +4,25 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.4.0] - 2026-12-30
+
+### Adicionado
+
+- **Nova tela `Dashboard`** (alternância **`Planta | Dashboard`** no cabeçalho e atalho **`D`**), com **filtros interativos** (imóvel, pavimento, categoria, cenário climático **`Verão` / `Média Anual` / `Inverno`** e busca por cômodo), **exportação CSV** da tabela filtrada e clique em qualquer cômodo para abri-lo destacado direto na planta.
+- **Motor analítico de engenharia (`src/engine/analytics.ts`)** fundamentado em dados de **Saquarema, RJ** (**CRESESB/INPE**, **ABNT NBR 16401**, **ABNT NBR 5626**, **SNIS/RJ**, **Procel/EPE**, **Enel RJ** e **Águas de Juturnaíba**):
+  - **Carga térmica em `BTU/h`** por cômodo e por imóvel (ganho solar real pelas janelas conforme orientação `Sul 180°` / `Leste` / `Oeste` / `Norte`, paredes externas, cobertura termoacústica, infiltração/ar, ocupação, equipamentos, iluminação LED e crédito passivo da brisa marítima/brises) + **A/C Inverter sugerido**.
+  - **Geração solar fotovoltaica (`kWh/mês` e `kWh/ano`)** por imóvel (`20` módulos `550 Wp` = `11,00 kWp`, `PR = 0,79`, irradiação média `5,05 kWh/m²/dia`).
+  - **Estimativa de consumo de energia (`kWh/mês`)**, saldo líquido, % de autossuficiência e economia estimada (R$) por imóvel.
+  - **Reserva elevada de água (`L`), autonomia (`dias`) e estimativa de consumo hídrico (`L/dia` e `m³/mês`)** por imóvel + economia pluvial estimada da cisterna de `5.000 L`.
+- **5 gráficos SVG vetoriais interativos (`src/engine/charts.ts`)** com tooltips e cross-filtering (zero dependências de runtime):
+  1. Carga Térmica Empilhada (`BTU/h` por imóvel)
+  2. Geração Solar × Consumo de Energia (`kWh/mês` por imóvel)
+  3. Reserva Elevada × Uso Diário de Água (`L` & dias de autonomia)
+  4. Composição das Fontes de Calor (Donut)
+  5. Sazonalidade de 12 Meses em Saquarema, RJ
+- Inspetor lateral da planta enriquecido com **BTU/h**, **ganho solar** e **A/C sugerido** do cômodo selecionado.
+- Nova suíte de testes em `tests/analytics.test.ts` validando climatologia de Saquarema, geração solar (`11 kWp`), sazonalidade verão/inverno, somas de `BTU/h` dos 47 cômodos e integridade XML dos 5 gráficos SVG.
+
 ## [1.3.0] - 2026-12-30
 
 ### Adicionado
