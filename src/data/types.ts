@@ -105,6 +105,7 @@ export type FurnitureKind =
   | "toilet"
   | "vanity"
   | "shower"
+  | "outdoor-shower"
   | "washer"
   | "tank-sink"
   | "bbq"

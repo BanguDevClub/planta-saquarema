@@ -4,6 +4,7 @@ import {
   computeBuildingSummaries,
   computeUrbanIndices,
   rectArea,
+  rectsOverlap,
   validateMasterPlan,
 } from "../src/engine/geometry.ts";
 import { renderMasterPlanSVG } from "../src/engine/svg-renderer.ts";
@@ -76,7 +77,54 @@ describe("Planta Saquarema — Invariantes Arquitetônicos", () => {
     ).toBe(true);
   });
 
-  test("todas as 4 vistas renderizam SVG válido com rua no topo e repositório MIT", () => {
+  test("orientação frontal aponta para SO 210° (praia) com ventos marítimos", () => {
+    expect(MASTER_PLAN.meta.streetName).toContain("SO 210°");
+    expect(MASTER_PLAN.meta.prevailingWind).toContain("SO 210°");
+  });
+
+  test("jardim frontal da Casa Secundária inclui ducha externa e tanque", () => {
+    const outdoorShowers = MASTER_PLAN.furniture.filter(
+      (f) => f.kind === "outdoor-shower" && f.y < MASTER_PLAN.meta.frontSetback,
+    );
+    const frontTanks = MASTER_PLAN.furniture.filter(
+      (f) => f.kind === "tank-sink" && f.y < MASTER_PLAN.meta.frontSetback,
+    );
+    expect(outdoorShowers.length).toBe(1);
+    expect(frontTanks.length).toBe(1);
+  });
+
+  test("entrada do BWC nas 4 kitnets está livre de móveis por dentro e por fora", () => {
+    for (const floor of ["terreo", "superior"] as const) {
+      const bwcDoors = MASTER_PLAN.doors[floor].filter(
+        (d) =>
+          d.y === 22.05 && d.orientation === "h" && (d.x < 2.4 || d.x > 12.6),
+      );
+      expect(bwcDoors.length).toBe(2);
+      const floorFurniture = MASTER_PLAN.furniture.filter(
+        (f) => f.floor === floor && f.kind !== "rug",
+      );
+      for (const door of bwcDoors) {
+        const insideClearance = {
+          x: door.x,
+          y: door.y,
+          w: door.width,
+          h: 0.65,
+        };
+        const outsideClearance = {
+          x: door.x,
+          y: door.y - 0.65,
+          w: door.width,
+          h: 0.65,
+        };
+        for (const item of floorFurniture) {
+          expect(rectsOverlap(item, insideClearance)).toBe(false);
+          expect(rectsOverlap(item, outsideClearance)).toBe(false);
+        }
+      }
+    }
+  });
+
+  test("todas as 4 vistas renderizam SVG válido com rua SO 210° e legenda", () => {
     const layers = {
       furniture: true,
       dimensions: true,
@@ -101,6 +149,8 @@ describe("Planta Saquarema — Invariantes Arquitetônicos", () => {
       expect(svg.startsWith("<svg ")).toBe(true);
       expect(svg.endsWith("</svg>")).toBe(true);
       expect(svg).toContain("RUA DAS ONDAS");
+      expect(svg).toContain("SO 210°");
+      expect(svg).toContain("layer-legend");
       expect(svg).toContain("Planta Saquarema");
       const svgWithoutComments = svg.replace(/<!--[\s\S]*?-->/g, "");
       expect(svgWithoutComments).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;|#)/);

@@ -13,8 +13,8 @@ Guia para agentes de IA e contribuidores que trabalham no **Planta Saquarema**.
 Todos os dados espaciais ficam em `src/data/plan.ts` (em **metros**):
 
 - Origem `(0, 0)`: canto superior esquerdo do terreno (divisa com a rua).
-- Eixo `X`: `0.00 m` (oeste / esquerda) até `15.00 m` (leste / direita).
-- Eixo `Y`: `0.00 m` (norte / **RUA na parte superior**) até `25.00 m` (sul / fundos).
+- Eixo `X`: `0.00 m` (esquerda / `SE 120°`) até `15.00 m` (direita / `NO 300°`).
+- Eixo `Y`: `0.00 m` (**RUA / frente praia `SO 210°`** na parte superior) até `25.00 m` (fundos / `NE 30°`).
 - Escala lógica de renderização SVG: `SCALE = 48 px/m` (`src/engine/svg-renderer.ts`).
 - Todas as edificações, cômodos, paredes, portas, janelas, móveis, árvores e cotas derivam de `src/data/plan.ts`.
 

@@ -86,6 +86,17 @@ const panelToggleBtn = document.getElementById(
   "btn-panel-toggle",
 ) as HTMLElement;
 const sheetHandle = document.getElementById("sheet-handle") as HTMLElement;
+const exportToggleBtn = document.getElementById(
+  "btn-export-toggle",
+) as HTMLButtonElement;
+const exportDropdown = document.getElementById(
+  "export-dropdown",
+) as HTMLElement;
+const legendBtn = document.getElementById("btn-legend") as HTMLButtonElement;
+const legendPopover = document.getElementById("legend-popover") as HTMLElement;
+const legendCloseBtn = document.getElementById(
+  "btn-legend-close",
+) as HTMLButtonElement;
 const hoverTooltip = document.getElementById("hover-tooltip") as HTMLElement;
 const zoomReadout = document.getElementById("zoom-readout") as HTMLElement;
 const scaleLine = document.getElementById("scale-line") as HTMLElement;
@@ -443,7 +454,7 @@ function renderInspectorTab(): string {
       <div class="eyebrow">Saquarema · RJ · Estudo Preliminar</div>
       <h2 class="detail-title">Terreno 15 × 25 m otimizado</h2>
       <p class="detail-desc">
-        Clique em qualquer cômodo, jardim, garagem ou piscina para inspecionar medidas, ventilação e mobília em escala. A <strong>rua fica na parte superior</strong> da planta.
+        Clique em qualquer cômodo, jardim, garagem ou piscina para inspecionar medidas, ventilação e mobília em escala. O topo da planta aponta para <strong>SO 210° (frente praia)</strong> com ventos marítimos.
       </p>
     </div>
 
@@ -490,7 +501,7 @@ function renderInspectorTab(): string {
     <div class="detail-card">
       <div class="section-heading" style="margin-top:0">Atalhos rápidos</div>
       <p class="detail-desc">
-        Use <strong>1–4</strong> para trocar pavimentos, <strong>arraste</strong> para mover, <strong>scroll</strong> para zoom, <strong>0</strong> para ajustar à tela e <strong>T</strong> para modo noturno.
+        Use <strong>1–4</strong> para trocar pavimentos, <strong>L</strong> para legenda, <strong>arraste</strong> para mover, <strong>scroll</strong> para zoom, <strong>0</strong> para ajustar à tela e <strong>T</strong> para modo noturno.
       </p>
     </div>
   `;
@@ -642,8 +653,19 @@ function renderPanel(): void {
     });
 }
 
-function exportCurrentSvg(): void {
-  const svgString = renderMasterPlanSVG(MASTER_PLAN, {
+function triggerDownload(blob: Blob, filename: string): void {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function getExportSvgString(): string {
+  return renderMasterPlanSVG(MASTER_PLAN, {
     view: state.view,
     layers: state.layers,
     selectedRoomId: null,
@@ -651,15 +673,73 @@ function exportCurrentSvg(): void {
     theme: state.theme,
     standalone: true,
   });
-  const blob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `planta-saquarema-${state.view}.svg`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
+}
+
+function exportAsRaster(format: "png" | "jpg"): void {
+  const svgString = getExportSvgString();
+  const svgBlob = new Blob([svgString], {
+    type: "image/svg+xml;charset=utf-8",
+  });
+  const url = URL.createObjectURL(svgBlob);
+  const img = new Image();
+  img.onload = () => {
+    const scale = 2;
+    const width = Math.max(1, Math.round(fullVb.w * scale));
+    const height = Math.max(1, Math.round(fullVb.h * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      URL.revokeObjectURL(url);
+      return;
+    }
+    ctx.fillStyle = state.theme === "dark" ? "#121614" : "#F7F4EE";
+    ctx.fillRect(0, 0, width, height);
+    ctx.drawImage(img, 0, 0, width, height);
+    URL.revokeObjectURL(url);
+
+    const mime = format === "png" ? "image/png" : "image/jpeg";
+    const quality = format === "jpg" ? 0.92 : undefined;
+    canvas.toBlob(
+      (blob) => {
+        if (!blob) return;
+        triggerDownload(blob, `planta-saquarema-${state.view}.${format}`);
+      },
+      mime,
+      quality,
+    );
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+  };
+  img.src = url;
+}
+
+function handleExport(format: "svg" | "png" | "jpg" | "pdf"): void {
+  setExportMenuOpen(false);
+  if (format === "svg") {
+    const blob = new Blob([getExportSvgString()], {
+      type: "image/svg+xml;charset=utf-8",
+    });
+    triggerDownload(blob, `planta-saquarema-${state.view}.svg`);
+    return;
+  }
+  if (format === "pdf") {
+    window.print();
+    return;
+  }
+  exportAsRaster(format);
+}
+
+function setExportMenuOpen(open: boolean): void {
+  exportDropdown.hidden = !open;
+  exportToggleBtn.setAttribute("aria-expanded", String(open));
+}
+
+function setLegendOpen(open: boolean): void {
+  legendPopover.hidden = !open;
+  legendBtn.setAttribute("aria-expanded", String(open));
 }
 
 // ============ EVENT BINDINGS ============
@@ -708,12 +788,39 @@ document.getElementById("btn-theme")?.addEventListener("click", () => {
   renderSvg();
 });
 
-document
-  .getElementById("btn-export-svg")
-  ?.addEventListener("click", exportCurrentSvg);
-document
-  .getElementById("btn-print")
-  ?.addEventListener("click", () => window.print());
+exportToggleBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  setExportMenuOpen(Boolean(exportDropdown.hidden));
+});
+
+exportDropdown
+  .querySelectorAll<HTMLButtonElement>("[data-export]")
+  .forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const fmt = btn.dataset.export as
+        "svg" | "png" | "jpg" | "pdf" | undefined;
+      if (fmt) handleExport(fmt);
+    });
+  });
+
+document.addEventListener("click", (e) => {
+  const target = e.target as Node | null;
+  if (
+    !exportDropdown.hidden &&
+    target &&
+    !exportDropdown.contains(target) &&
+    !exportToggleBtn.contains(target)
+  ) {
+    setExportMenuOpen(false);
+  }
+});
+
+legendBtn.addEventListener("click", () => {
+  setLegendOpen(Boolean(legendPopover.hidden));
+});
+legendCloseBtn.addEventListener("click", () => {
+  setLegendOpen(false);
+});
 
 document.getElementById("btn-panel-toggle")?.addEventListener("click", () => {
   setPanelOpen(!inspectorPanel.classList.contains("is-open"));
@@ -934,10 +1041,14 @@ window.addEventListener("keydown", (e) => {
     state.theme = state.theme === "light" ? "dark" : "light";
     applyTheme();
     renderSvg();
+  } else if (e.key.toLowerCase() === "l") {
+    setLegendOpen(Boolean(legendPopover.hidden));
   } else if (e.key === "Escape") {
     state.selectedRoomId = null;
     state.selectedZoneId = null;
     setPanelOpen(false);
+    setExportMenuOpen(false);
+    setLegendOpen(false);
     renderSvg();
     renderPanel();
   }

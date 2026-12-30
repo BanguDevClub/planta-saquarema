@@ -4,6 +4,25 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.2.0] - 2026-12-30
+
+### Adicionado
+
+- **Ducha externa pós-praia (`outdoor-shower`) e tanque de apoio (`tank-sink`)** no jardim frontal da **Casa Secundária**, próximos à vaga, pranchário e bicicletário.
+- **Legenda da planta** em dobro: popover interativo no site (botão `Legenda` e atalho `L`) e faixa gráfica embutida nas exportações SVG/PNG/JPG e impressão PDF.
+- **Botão único `Exportar`** no cabeçalho com menu dropdown para escolher entre **SVG** (vetorial), **PNG** (`2×`), **JPG** (`2×`) e **PDF** (prancha A3).
+- SEO completo com URL canônica `https://bangudevclub.github.io/planta-saquarema/`, meta tags Open Graph e Twitter Card (`summary_large_image`), JSON-LD (`WebApplication`), `public/og-image.png` (`1200×630`), ícones (`apple-touch-icon.png`, `icon-512.png`), `site.webmanifest`, `robots.txt`, `sitemap.xml` e script `bun run seo:assets`.
+- Novos testes automatizados validando orientação `SO 210°`, ducha externa/tanque frontais, circulação livre nas portas de BWC das 4 kitnets e presença da legenda no SVG.
+
+### Alterado
+
+- **Orientação solar e eólica corrigida:** topo da planta atualizado de Norte para **`SO 210°` (frente praia)** com **ventos marítimos**, rosa dos ventos rotacionada corretamente (`+150°` para posicionar o Norte em baixo-direita), indicadores de sol da manhã (leste) e sol da tarde (oeste), além de textos atualizados em `src/data/plan.ts`, `src/data/techniques.ts`, `README.md` e `AGENTS.md`.
+- `scripts/build.ts` passa a copiar automaticamente `public/` para `dist/`.
+
+### Corrigido
+
+- **Entrada do BWC desobstruída nas 4 kitnets (Blocos A e B, térreo e 2º pav.):** guarda-roupa realocado junto ao painel ripado (`x = 2,84 m` / `11,76 m`) e bancada/pia reposicionada fora do arco da porta (`0,68 m`), garantindo acesso livre por dentro e por fora.
+
 ## [1.1.0] - 2026-12-29
 
 ### Adicionado

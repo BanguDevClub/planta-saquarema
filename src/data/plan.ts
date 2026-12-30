@@ -157,11 +157,11 @@ const buildKitnetFurniture = (
 ): FurnitureItem[] => {
   const y = 19.15;
   if (!mirrored) {
-    // Bloco A (x: 0.75..6.45)
+    // Bloco A (x: 0.75..6.45) — wardrobe along slatted screen leaves BWC & Serv. doors 100% clear
     return [
-      { kind: "bed-queen", floor, x: 1.0, y: y + 0.2, w: 1.5, h: 1.9 },
-      { kind: "nightstand", floor, x: 2.58, y: y + 0.2, w: 0.38, h: 0.38 },
-      { kind: "wardrobe", floor, x: 0.82, y: y + 2.28, w: 1.7, h: 0.52 },
+      { kind: "bed-queen", floor, x: 0.85, y: y + 0.15, w: 1.42, h: 1.88 },
+      { kind: "nightstand", floor, x: 2.34, y: y + 0.08, w: 0.36, h: 0.32 },
+      { kind: "wardrobe", floor, x: 2.84, y: y + 0.5, w: 0.5, h: 1.5 },
       { kind: "rug", floor, x: 3.7, y: y + 0.9, w: 2.0, h: 1.5 },
       { kind: "sofa-2", floor, x: 3.9, y: y + 1.85, w: 1.65, h: 0.75 },
       { kind: "coffee-round", floor, x: 4.45, y: y + 1.15, w: 0.55, h: 0.55 },
@@ -177,18 +177,18 @@ const buildKitnetFurniture = (
       // Service
       { kind: "washer", floor, x: 2.6, y: 23.36, w: 0.62, h: 0.62 },
       { kind: "tank-sink", floor, x: 2.66, y: 22.62, w: 0.5, h: 0.48 },
-      // Bathroom
-      { kind: "shower", floor, x: 0.82, y: 23.08, w: 0.9, h: 0.9 },
-      { kind: "toilet", floor, x: 1.9, y: 23.42, w: 0.42, h: 0.58 },
-      { kind: "vanity", floor, x: 1.86, y: 22.2, w: 0.54, h: 0.42 },
+      // Bathroom (vanity shifted left so door at x=1.72..2.40 opens completely unobstructed)
+      { kind: "vanity", floor, x: 0.86, y: 22.14, w: 0.68, h: 0.42 },
+      { kind: "shower", floor, x: 0.82, y: 23.08, w: 0.88, h: 0.9 },
+      { kind: "toilet", floor, x: 1.94, y: 23.38, w: 0.42, h: 0.58 },
     ];
   }
 
-  // Bloco B (x: 8.75..14.25, mirrored)
+  // Bloco B (x: 8.75..14.25, mirrored) — wardrobe along slatted screen leaves BWC & Serv. doors 100% clear
   return [
-    { kind: "bed-queen", floor, x: 12.5, y: y + 0.2, w: 1.5, h: 1.9 },
-    { kind: "nightstand", floor, x: 12.04, y: y + 0.2, w: 0.38, h: 0.38 },
-    { kind: "wardrobe", floor, x: 12.48, y: y + 2.28, w: 1.7, h: 0.52 },
+    { kind: "wardrobe", floor, x: 11.76, y: y + 0.5, w: 0.5, h: 1.5 },
+    { kind: "nightstand", floor, x: 12.34, y: y + 0.08, w: 0.36, h: 0.32 },
+    { kind: "bed-queen", floor, x: 12.76, y: y + 0.15, w: 1.42, h: 1.88 },
     { kind: "rug", floor, x: 9.25, y: y + 0.9, w: 2.0, h: 1.5 },
     { kind: "sofa-2", floor, x: 9.45, y: y + 1.85, w: 1.65, h: 0.75 },
     { kind: "coffee-round", floor, x: 10.0, y: y + 1.15, w: 0.55, h: 0.55 },
@@ -204,10 +204,10 @@ const buildKitnetFurniture = (
     // Service
     { kind: "washer", floor, x: 11.82, y: 23.36, w: 0.62, h: 0.62 },
     { kind: "tank-sink", floor, x: 11.88, y: 22.62, w: 0.5, h: 0.48 },
-    // Bathroom
-    { kind: "shower", floor, x: 13.28, y: 23.08, w: 0.9, h: 0.9 },
-    { kind: "toilet", floor, x: 12.72, y: 23.42, w: 0.42, h: 0.58 },
-    { kind: "vanity", floor, x: 12.66, y: 22.2, w: 0.54, h: 0.42 },
+    // Bathroom (vanity shifted right so door at x=12.68..13.36 opens completely unobstructed)
+    { kind: "vanity", floor, x: 13.48, y: 22.14, w: 0.68, h: 0.42 },
+    { kind: "shower", floor, x: 13.3, y: 23.08, w: 0.88, h: 0.9 },
+    { kind: "toilet", floor, x: 12.74, y: 23.38, w: 0.42, h: 0.58 },
   ];
 };
 
@@ -229,13 +229,13 @@ export const MASTER_PLAN: MasterPlan = {
     title: "Planta Saquarema",
     subtitle: "Residencial Tropical & Kitnets · Terreno 15 × 25 m",
     location: "Saquarema, RJ · Litoral Brasileiro",
-    streetName: "RUA DAS ONDAS — ACESSO PRINCIPAL (FRENTE NORTE)",
+    streetName: "RUA DAS ONDAS — FRENTE PRAIA (SO 210°)",
     repoUrl: "https://github.com/BanguDevClub/planta-saquarema",
     lotWidth: 15,
     lotDepth: 25,
     frontSetback: 5,
     floorHeight: 2.88,
-    prevailingWind: "NE (Brisa Costeira)",
+    prevailingWind: "SO 210° (Ventos Marítimos)",
   },
 
   buildings: [
@@ -1257,12 +1257,12 @@ export const MASTER_PLAN: MasterPlan = {
 
       // Kitnet 01 entry (from Alameda) + bathroom + service area
       { x: 6.6, y: 19.35, width: 0.85, orientation: "v", swing: "sw" },
-      { x: 1.8, y: 22.05, width: 0.65, orientation: "h", swing: "se" },
+      { x: 1.72, y: 22.05, width: 0.68, orientation: "h", swing: "se" },
       { x: 2.6, y: 22.05, width: 0.68, orientation: "h", swing: "ne" },
 
       // Kitnet 03 entry (from Alameda) + bathroom + service area
       { x: 8.6, y: 19.35, width: 0.85, orientation: "v", swing: "se" },
-      { x: 12.65, y: 22.05, width: 0.65, orientation: "h", swing: "sw" },
+      { x: 12.68, y: 22.05, width: 0.68, orientation: "h", swing: "sw" },
       { x: 11.82, y: 22.05, width: 0.68, orientation: "h", swing: "nw" },
     ],
 
@@ -1283,12 +1283,12 @@ export const MASTER_PLAN: MasterPlan = {
 
       // Kitnet 02 entry (from shared U-stair upper landing) + bathroom + service area
       { x: 6.6, y: 19.35, width: 0.85, orientation: "v", swing: "sw" },
-      { x: 1.8, y: 22.05, width: 0.65, orientation: "h", swing: "se" },
+      { x: 1.72, y: 22.05, width: 0.68, orientation: "h", swing: "se" },
       { x: 2.6, y: 22.05, width: 0.68, orientation: "h", swing: "ne" },
 
       // Kitnet 04 entry (from shared U-stair upper landing) + bathroom + service area
       { x: 8.6, y: 19.35, width: 0.85, orientation: "v", swing: "se" },
-      { x: 12.65, y: 22.05, width: 0.65, orientation: "h", swing: "sw" },
+      { x: 12.68, y: 22.05, width: 0.68, orientation: "h", swing: "sw" },
       { x: 11.82, y: 22.05, width: 0.68, orientation: "h", swing: "nw" },
     ],
   },
@@ -1380,10 +1380,28 @@ export const MASTER_PLAN: MasterPlan = {
       h: 4.1,
       label: "Vaga 03",
     },
-    // Bicicletário, Pranchário e Lixeira Seletiva (Saquarema!)
+    // Bicicletário, Pranchário, Lixeira Seletiva, Ducha Externa & Tanque (Saquarema!)
     { kind: "surf-rack", floor: "terreo", x: 11.8, y: 0.7, w: 1.15, h: 0.55 },
     { kind: "bike-rack", floor: "terreo", x: 11.8, y: 1.55, w: 1.2, h: 1.55 },
     { kind: "trash-bin", floor: "terreo", x: 13.35, y: 0.35, w: 0.9, h: 0.6 },
+    {
+      kind: "outdoor-shower",
+      floor: "terreo",
+      x: 11.65,
+      y: 3.62,
+      w: 0.96,
+      h: 0.96,
+      label: "Ducha",
+    },
+    {
+      kind: "tank-sink",
+      floor: "terreo",
+      x: 12.78,
+      y: 3.88,
+      w: 0.62,
+      h: 0.54,
+      label: "Tanque",
+    },
     // Banco de descanso na Alameda Central
     { kind: "bench", floor: "terreo", x: 6.82, y: 15.6, w: 0.48, h: 1.65 },
     // Espaço Gourmet & Deck Casa Principal
@@ -1749,7 +1767,7 @@ export const MASTER_PLAN: MasterPlan = {
       h: 19.0,
       permeableRatio: 0.72,
       description:
-        "Eixo bioclimático central (2,00 m) que distribui acesso privativo para Casa Secundária e Kitnets, canalizando a brisa NE.",
+        "Eixo bioclimático central (2,00 m) que distribui acesso privativo para Casa Secundária e Kitnets, canalizando os ventos marítimos vindos da praia (SO 210°).",
     },
     {
       id: "ext-vaga-secundaria",
@@ -1766,7 +1784,7 @@ export const MASTER_PLAN: MasterPlan = {
     },
     {
       id: "ext-pranchario-jardim",
-      name: "Jardim Frontal, Bicicletário & Pranchário",
+      name: "Jardim Frontal, Ducha Externa, Tanque & Pranchário",
       kind: "lawn",
       x: 11.4,
       y: 0.0,
@@ -1774,7 +1792,8 @@ export const MASTER_PLAN: MasterPlan = {
       h: 5.0,
       permeableRatio: 0.85,
       description:
-        "Estacionamento de bikes, pranchário de surf para a praia de Saquarema, lixeira seletiva e medidores.",
+        "Jardim frontal da Casa Secundária com ducha externa pós-praia, tanque de apoio, estacionamento de bikes, pranchário de surf, lixeira seletiva e medidores.",
+      buildingId: "secundaria",
     },
 
     // Main House Leisure & Pool (Y: 14.6..19.0)
@@ -1884,7 +1903,7 @@ export const MASTER_PLAN: MasterPlan = {
     },
     { x: 6.2, y: 3.9, radius: 0.45, kind: "agave", name: "Agave" },
     { x: 13.75, y: 2.85, radius: 0.9, kind: "coconut", name: "Coqueiro-Anão" },
-    { x: 14.0, y: 4.35, radius: 0.55, kind: "palm", name: "Areca-Bambu" },
+    { x: 14.05, y: 4.55, radius: 0.44, kind: "palm", name: "Areca-Bambu" },
     { x: 14.7, y: 1.6, radius: 0.45, kind: "shrub", name: "Clúsia" },
 
     // Central Alameda rhythmic palms

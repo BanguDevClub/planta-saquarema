@@ -221,6 +221,219 @@ html[data-theme="dark"] .brand-mark {
   background: var(--surface-muted);
 }
 
+/* Unified Export Dropdown */
+.export-menu-wrap {
+  position: relative;
+}
+
+.export-trigger .export-caret {
+  opacity: 0.7;
+  transition: transform 150ms ease;
+}
+
+.export-trigger[aria-expanded="true"] .export-caret {
+  transform: rotate(180deg);
+}
+
+.export-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 196px;
+  padding: 5px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.export-dropdown[hidden] {
+  display: none;
+}
+
+.export-dropdown button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  transition: background 120ms ease;
+}
+
+.export-dropdown button:hover,
+.export-dropdown button:focus-visible {
+  outline: none;
+  background: var(--accent-soft);
+}
+
+.export-dropdown button strong {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.export-dropdown button span {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+/* Interactive Legend Popover */
+.legend-trigger {
+  color: var(--ink);
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.legend-trigger[aria-expanded="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #f7f4ee;
+}
+
+html[data-theme="dark"] .legend-trigger[aria-expanded="true"] {
+  color: #101916;
+}
+
+.legend-popover {
+  position: absolute;
+  bottom: calc(58px + env(safe-area-inset-bottom));
+  left: 14px;
+  width: min(350px, calc(100% - 28px));
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-elevated);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  z-index: 25;
+}
+
+.legend-popover[hidden] {
+  display: none;
+}
+
+.legend-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+
+.legend-header strong {
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.legend-close {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 1.15rem;
+  line-height: 1;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.legend-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px 12px;
+  font-size: 0.71rem;
+  color: var(--ink-muted);
+}
+
+.legend-grid li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.leg-swatch {
+  width: 20px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.leg-wall-ext {
+  height: 6px;
+  background: var(--ink);
+}
+.leg-wall-int {
+  height: 3px;
+  background: #526058;
+}
+.leg-cobogo {
+  height: 4px;
+  border-top: 4px dashed #a87443;
+}
+.leg-glass {
+  height: 3px;
+  background: #2b79a8;
+}
+.leg-door {
+  height: 0;
+  border-top: 2.5px solid #a87443;
+}
+.leg-stair {
+  height: 8px;
+  background:
+    radial-gradient(circle at 4px 4px, var(--accent) 3px, transparent 3.5px),
+    linear-gradient(to right, transparent 6px, var(--accent) 6px) center / 100%
+      2px no-repeat;
+}
+.leg-pisograma {
+  background: repeating-linear-gradient(90deg, #cfe0c7 0 4px, #c9c4b8 4px 6px);
+  border: 1px solid var(--border-strong);
+}
+.leg-deck {
+  background: repeating-linear-gradient(90deg, #dfc6a6 0 4px, #ba966b 4px 5px);
+}
+.leg-water {
+  background: #5fa8a5;
+  border: 1px solid #88c8c4;
+}
+.leg-wind {
+  height: 0;
+  border-top: 2.5px dashed #1f8086;
+}
+.leg-sun {
+  width: 10px;
+  margin: 0 5px;
+  border-radius: 50%;
+  background: #cf8422;
+}
+.leg-solar {
+  background: #1e466e;
+  border: 1px solid #92c5f7;
+}
+
+.legend-note {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 0.69rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
 .repo-btn {
   display: inline-flex;
   align-items: center;
@@ -1216,6 +1429,18 @@ html[data-theme="dark"] .botanical-item strong {
   .action-btn span {
     display: none;
   }
+  .export-trigger {
+    width: auto;
+    padding: 0 8px;
+    gap: 3px;
+  }
+  .export-trigger span {
+    display: none;
+  }
+  .legend-popover {
+    bottom: calc(96px + env(safe-area-inset-bottom));
+    left: 10px;
+  }
   .repo-btn {
     height: 34px;
     padding: 0 10px;
@@ -1329,6 +1554,8 @@ html[data-theme="dark"] .botanical-item strong {
   .topbar,
   .focus-bar,
   .canvas-hud,
+  .legend-popover,
+  .export-dropdown,
   .panel-backdrop,
   .sheet-handle,
   .layers-bar,

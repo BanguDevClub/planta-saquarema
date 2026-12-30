@@ -252,47 +252,68 @@
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
             </svg>
           </button>
-          <button
-            type="button"
-            id="btn-export-svg"
-            class="action-btn"
-            title="Exportar SVG vetorial"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="15"
-              height="15"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.9"
+          <div class="export-menu-wrap">
+            <button
+              type="button"
+              id="btn-export-toggle"
+              class="action-btn export-trigger"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="export-dropdown"
+              title="Exportar planta (SVG, PNG, JPG ou PDF)"
             >
-              <path
-                d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
-              />
-            </svg>
-            <span>SVG</span>
-          </button>
-          <button
-            type="button"
-            id="btn-print"
-            class="action-btn"
-            title="Imprimir ou salvar PDF"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="15"
-              height="15"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.9"
+              <svg
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+                />
+              </svg>
+              <span>Exportar</span>
+              <svg
+                class="export-caret"
+                viewBox="0 0 24 24"
+                width="13"
+                height="13"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div
+              id="export-dropdown"
+              class="export-dropdown"
+              role="menu"
+              aria-label="Formatos de exportação"
+              hidden
             >
-              <path
-                d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"
-              />
-              <rect x="6" y="14" width="12" height="8" />
-            </svg>
-            <span>PDF</span>
-          </button>
+              <button type="button" role="menuitem" data-export="svg">
+                <strong>SVG</strong>
+                <span>Vetorial editável</span>
+              </button>
+              <button type="button" role="menuitem" data-export="png">
+                <strong>PNG</strong>
+                <span>Imagem 2× sem perdas</span>
+              </button>
+              <button type="button" role="menuitem" data-export="jpg">
+                <strong>JPG</strong>
+                <span>Imagem leve 2×</span>
+              </button>
+              <button type="button" role="menuitem" data-export="pdf">
+                <strong>PDF</strong>
+                <span>Impressão prancha A3</span>
+              </button>
+            </div>
+          </div>
           <a
             id="btn-repo"
             class="repo-btn"
@@ -352,6 +373,61 @@
             <div id="svg-host" class="svg-host"></div>
           </div>
 
+          <!-- Interactive Architectural Legend Popover -->
+          <div
+            id="legend-popover"
+            class="legend-popover"
+            role="region"
+            aria-label="Legenda da planta"
+            hidden
+          >
+            <div class="legend-header">
+              <strong>Legenda da Planta</strong>
+              <button
+                type="button"
+                id="btn-legend-close"
+                class="legend-close"
+                aria-label="Fechar legenda"
+              >
+                ×
+              </button>
+            </div>
+            <ul class="legend-grid">
+              <li>
+                <span class="leg-swatch leg-wall-ext"></span> Alvenaria externa
+              </li>
+              <li>
+                <span class="leg-swatch leg-wall-int"></span> Parede interna
+              </li>
+              <li>
+                <span class="leg-swatch leg-cobogo"></span> Cobogó / Brise
+              </li>
+              <li>
+                <span class="leg-swatch leg-glass"></span> Esquadria de vidro
+              </li>
+              <li><span class="leg-swatch leg-door"></span> Porta de giro</li>
+              <li>
+                <span class="leg-swatch leg-stair"></span> Escada (● SOBE/DESCE)
+              </li>
+              <li>
+                <span class="leg-swatch leg-pisograma"></span> Pisograma dren.
+              </li>
+              <li><span class="leg-swatch leg-deck"></span> Deck cumaru</li>
+              <li>
+                <span class="leg-swatch leg-water"></span> Piscina / Ducha
+              </li>
+              <li><span class="leg-swatch leg-wind"></span> Brisa SO 210°</li>
+              <li><span class="leg-swatch leg-sun"></span> Orientação solar</li>
+              <li>
+                <span class="leg-swatch leg-solar"></span> Painéis FV (Cob.)
+              </li>
+            </ul>
+            <p class="legend-note">
+              Topo da planta voltado para <strong>SO 210°</strong> (frente
+              praia) com ventos marítimos.
+            </p>
+          </div>
+
           <!-- Hover Tooltip -->
           <div
             id="hover-tooltip"
@@ -364,6 +440,16 @@
           <!-- Unified Bottom HUD Dock (prevents overlaps on tablets & phones) -->
           <div class="canvas-hud">
             <div class="layers-bar" aria-label="Controle de camadas">
+              <button
+                type="button"
+                id="btn-legend"
+                class="layer-toggle legend-trigger"
+                aria-expanded="false"
+                aria-controls="legend-popover"
+                title="Mostrar legenda (L)"
+              >
+                Legenda
+              </button>
               <button
                 type="button"
                 class="layer-toggle is-on"

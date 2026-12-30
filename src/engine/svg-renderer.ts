@@ -17,9 +17,9 @@ import { formatArea, rectArea } from "./geometry.ts";
 
 export const SVG_SCALE = 48; // px per meter
 export const VIEWBOX_MARGIN_LEFT = 120;
-export const VIEWBOX_MARGIN_RIGHT = 140;
-export const VIEWBOX_MARGIN_TOP = 190; // space for street & north margin
-export const VIEWBOX_MARGIN_BOTTOM = 110;
+export const VIEWBOX_MARGIN_RIGHT = 148;
+export const VIEWBOX_MARGIN_TOP = 190; // space for street & beachside SO 210° margin
+export const VIEWBOX_MARGIN_BOTTOM = 186; // caption + graphic legend strip
 
 export interface RenderOptions {
   view: FloorView;
@@ -663,10 +663,23 @@ function renderFurniture(
         <text x="${fmt(x + w / 2)}" y="${fmt(y + h / 2 + 3)}" text-anchor="middle" fill="${p.textMuted}" font-size="7" font-family="'JetBrains Mono', monospace">M</text>
       </g>`;
 
+    case "outdoor-shower":
+      return `<g>
+        <rect x="${fmt(x)}" y="${fmt(y)}" width="${fmt(w)}" height="${fmt(h)}" rx="6" fill="url(#pat-deck)" stroke="${p.accentTeal}" stroke-width="1.35"/>
+        <rect x="${fmt(x + 6)}" y="${fmt(y + 6)}" width="${fmt(w - 12)}" height="${fmt(h - 12)}" rx="4" fill="${theme === "dark" ? "rgba(31,92,97,0.35)" : "rgba(136,200,196,0.28)"}" stroke="${p.glass}" stroke-width="0.9" stroke-dasharray="3 2"/>
+        <!-- Showerhead & drain -->
+        <circle cx="${fmt(x + w / 2)}" cy="${fmt(y + h * 0.42)}" r="7" fill="${p.paper}" stroke="${p.glass}" stroke-width="1.4"/>
+        <circle cx="${fmt(x + w / 2)}" cy="${fmt(y + h * 0.42)}" r="2" fill="${p.glass}"/>
+        <line x1="${fmt(x + w / 2)}" y1="${fmt(y)}" x2="${fmt(x + w / 2)}" y2="${fmt(y + h * 0.42 - 7)}" stroke="${s}" stroke-width="1.6"/>
+        <circle cx="${fmt(x + w / 2)}" cy="${fmt(y + h * 0.72)}" r="2.2" fill="${s}" opacity="0.65"/>
+        <text x="${fmt(x + w / 2)}" y="${fmt(y + h - 4)}" text-anchor="middle" fill="${p.textPrimary}" font-family="'JetBrains Mono', monospace" font-size="6.4" font-weight="700">DUCHA</text>
+      </g>`;
+
     case "tank-sink":
       return `<g>
         <rect x="${fmt(x)}" y="${fmt(y)}" width="${fmt(w)}" height="${fmt(h)}" rx="2" fill="${p.paper}" stroke="${s}" stroke-width="0.95"/>
         <rect x="${fmt(x + 4)}" y="${fmt(y + 4)}" width="${fmt(w - 8)}" height="${fmt(h - 8)}" rx="2" fill="none" stroke="${s}" stroke-width="0.65" opacity="0.6"/>
+        ${item.label ? `<text x="${fmt(x + w / 2)}" y="${fmt(y + h + 9)}" text-anchor="middle" fill="${p.textPrimary}" font-family="'JetBrains Mono', monospace" font-size="6.4" font-weight="700">${escapeXml(item.label.toUpperCase())}</text>` : ""}
       </g>`;
 
     case "bbq":
@@ -1068,24 +1081,32 @@ function renderBioclimatic(
   const h = my(plan.meta.lotDepth);
   return `
   <g class="layer-bioclimatic" pointer-events="none">
-    <!-- Prevailing NE coastal breeze streamlines flowing down the central Alameda -->
-    <g stroke="${p.wind}" stroke-width="1.9" fill="none" opacity="0.46" stroke-dasharray="9 6">
-      <path d="M ${fmt(mx(9.8))} ${fmt(my(-0.6))} C ${fmt(mx(8.4))} ${fmt(my(2.2))}, ${fmt(mx(7.6))} ${fmt(my(3.6))}, ${fmt(mx(7.6))} ${fmt(my(17.8))}" marker-end="url(#arrow-wind)"/>
-      <path d="M ${fmt(mx(6.2))} ${fmt(my(0.5))} C ${fmt(mx(5.0))} ${fmt(my(3.4))}, ${fmt(mx(3.4))} ${fmt(my(4.2))}, ${fmt(mx(2.8))} ${fmt(my(15.2))}" marker-end="url(#arrow-wind)" opacity="0.58"/>
-      <path d="M ${fmt(mx(14.0))} ${fmt(my(1.2))} C ${fmt(mx(12.2))} ${fmt(my(3.6))}, ${fmt(mx(11.6))} ${fmt(my(4.4))}, ${fmt(mx(10.8))} ${fmt(my(14.6))}" marker-end="url(#arrow-wind)" opacity="0.58"/>
+    <!-- Prevailing maritime winds entering from the beach (TOP = SO 210°) -->
+    <g stroke="${p.wind}" stroke-width="1.9" fill="none" opacity="0.48" stroke-dasharray="9 6">
+      <path d="M ${fmt(mx(7.6))} ${fmt(my(-0.6))} C ${fmt(mx(7.6))} ${fmt(my(3.2))}, ${fmt(mx(7.6))} ${fmt(my(9.0))}, ${fmt(mx(7.6))} ${fmt(my(17.8))}" marker-end="url(#arrow-wind)"/>
+      <path d="M ${fmt(mx(3.4))} ${fmt(my(-0.4))} C ${fmt(mx(3.6))} ${fmt(my(3.4))}, ${fmt(mx(3.2))} ${fmt(my(7.0))}, ${fmt(mx(2.9))} ${fmt(my(15.2))}" marker-end="url(#arrow-wind)" opacity="0.58"/>
+      <path d="M ${fmt(mx(11.4))} ${fmt(my(-0.4))} C ${fmt(mx(11.2))} ${fmt(my(3.4))}, ${fmt(mx(11.0))} ${fmt(my(6.6))}, ${fmt(mx(10.8))} ${fmt(my(14.6))}" marker-end="url(#arrow-wind)" opacity="0.58"/>
     </g>
-    <!-- Wind badge -->
-    <g transform="translate(${fmt(w + 56)} ${fmt(my(1.2))})">
-      <circle cx="0" cy="0" r="24" fill="${p.paper}" stroke="${p.wind}" stroke-width="1.5" opacity="0.92"/>
-      <text x="0" y="-4" text-anchor="middle" fill="${p.wind}" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700">VENTO</text>
-      <text x="0" y="9" text-anchor="middle" fill="${p.textPrimary}" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700">NE</text>
+    <!-- Beach / Maritime Wind badge -->
+    <g transform="translate(${fmt(w + 62)} ${fmt(my(1.15))})">
+      <circle cx="0" cy="0" r="29" fill="${p.paper}" stroke="${p.wind}" stroke-width="1.5" opacity="0.94"/>
+      <text x="0" y="-10" text-anchor="middle" fill="${p.wind}" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="700">MARÍTIMO</text>
+      <text x="0" y="2" text-anchor="middle" fill="${p.textPrimary}" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="800">SO 210°</text>
+      <text x="0" y="13" text-anchor="middle" fill="${p.wind}" font-family="'JetBrains Mono', monospace" font-size="6.8" font-weight="600">PRAIA ↑</text>
     </g>
-    <!-- Sun arc indicator (East -> North -> West) -->
-    <path d="M ${fmt(w + 60)} ${fmt(h * 0.42)} Q ${fmt(w + 95)} ${fmt(h * 0.22)} ${fmt(w + 60)} ${fmt(my(4.5))}" fill="none" stroke="${p.sun}" stroke-width="2" stroke-dasharray="5 5" opacity="0.72"/>
+    <!-- Solar orientation hints (Top = SO 210° => Leste is lower-left, Oeste is upper-right) -->
+    <path d="M ${fmt(w + 62)} ${fmt(h * 0.44)} Q ${fmt(w + 96)} ${fmt(h * 0.27)} ${fmt(w + 62)} ${fmt(my(4.8))}" fill="none" stroke="${p.sun}" stroke-width="2" stroke-dasharray="5 5" opacity="0.72"/>
     <g transform="translate(${fmt(w + 62)} ${fmt(h * 0.48)})">
-      <circle cx="0" cy="0" r="11" fill="${p.sun}" opacity="0.9"/>
-      <circle cx="0" cy="0" r="17" fill="none" stroke="${p.sun}" stroke-width="1.4" stroke-dasharray="3 4"/>
-      <text x="0" y="30" text-anchor="middle" fill="${p.sun}" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700">SOL MANHÃ</text>
+      <circle cx="0" cy="0" r="10.5" fill="${p.sun}" opacity="0.9"/>
+      <circle cx="0" cy="0" r="16" fill="none" stroke="${p.sun}" stroke-width="1.4" stroke-dasharray="3 4"/>
+      <text x="0" y="29" text-anchor="middle" fill="${p.sun}" font-family="'JetBrains Mono', monospace" font-size="7.6" font-weight="700">SOL TARDE</text>
+      <text x="0" y="39" text-anchor="middle" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="6.8">(OESTE)</text>
+    </g>
+    <g transform="translate(${fmt(-64)} ${fmt(h * 0.72)})">
+      <circle cx="0" cy="0" r="8.5" fill="${p.sun}" opacity="0.75"/>
+      <circle cx="0" cy="0" r="13.5" fill="none" stroke="${p.sun}" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <text x="0" y="25" text-anchor="middle" fill="${p.sun}" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="700">MANHÃ</text>
+      <text x="0" y="34" text-anchor="middle" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="6.4">(LESTE)</text>
     </g>
   </g>`;
 }
@@ -1094,17 +1115,91 @@ function renderCompass(
   plan: MasterPlan,
   p: ReturnType<typeof getPalette>,
 ): string {
+  // Top of plan = SO 210° => azimuth 0° (North) rotates +150° clockwise from screen up (-90° -> +60°)
   const x = -66;
   const y = my(plan.meta.lotDepth) + 46;
+  const deg = (az: number): number => ((az - 210 - 90) * Math.PI) / 180;
+  const pos = (az: number, r: number) => ({
+    x: fmt(Math.cos(deg(az)) * r),
+    y: fmt(Math.sin(deg(az)) * r),
+  });
+  const nLbl = pos(0, 34);
+  const lLbl = pos(90, 34);
+  const sLbl = pos(180, 34);
+  const oLbl = pos(270, 34);
   return `
   <g class="layer-compass" transform="translate(${fmt(x)} ${fmt(y)})" pointer-events="none">
     <circle cx="0" cy="0" r="24" fill="${p.paper}" stroke="${p.dimLine}" stroke-width="1.2"/>
-    <polygon points="0,-18 5,-2 0,-6 -5,-2" fill="${p.accentTeal}"/>
-    <polygon points="0,18 4,2 0,6 -4,2" fill="${p.dimLine}" opacity="0.5"/>
-    <text x="0" y="-29" text-anchor="middle" fill="${p.accentTeal}" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">N</text>
-    <text x="33" y="4" text-anchor="middle" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="8.5">L</text>
-    <text x="-33" y="4" text-anchor="middle" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="8.5">O</text>
-    <text x="0" y="37" text-anchor="middle" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="8.5">S</text>
+    <g transform="rotate(150)">
+      <polygon points="0,-18 5,-2 0,-6 -5,-2" fill="${p.accentTeal}"/>
+      <polygon points="0,18 4,2 0,6 -4,2" fill="${p.dimLine}" opacity="0.5"/>
+    </g>
+    <!-- Top reference tick pointing straight toward the beach (SO 210°) -->
+    <line x1="0" y1="-24" x2="0" y2="-28" stroke="${p.wind}" stroke-width="1.8"/>
+    <text x="${nLbl.x}" y="${Number(nLbl.y) + 3.5}" text-anchor="middle" fill="${p.accentTeal}" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="800">N</text>
+    <text x="${lLbl.x}" y="${Number(lLbl.y) + 3}" text-anchor="middle" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="8.2" font-weight="600">L</text>
+    <text x="${sLbl.x}" y="${Number(sLbl.y) + 3}" text-anchor="middle" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="8.2" font-weight="600">S</text>
+    <text x="${oLbl.x}" y="${Number(oLbl.y) + 3}" text-anchor="middle" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="8.2" font-weight="600">O</text>
+    <text x="0" y="-33" text-anchor="middle" fill="${p.wind}" font-family="'JetBrains Mono', monospace" font-size="6.6" font-weight="700">SO 210°</text>
+  </g>`;
+}
+
+function renderSvgLegend(
+  plan: MasterPlan,
+  p: ReturnType<typeof getPalette>,
+): string {
+  const lotW = mx(plan.meta.lotWidth);
+  const y0 = my(plan.meta.lotDepth) + 106;
+  const items: Array<{ swatch: string; label: string }> = [
+    {
+      swatch: `<rect x="0" y="3" width="18" height="6" fill="${p.wall}"/>`,
+      label: "Alvenaria ext.",
+    },
+    {
+      swatch: `<line x1="0" y1="6" x2="18" y2="6" stroke="${p.brise}" stroke-width="4" stroke-dasharray="4 2"/>`,
+      label: "Cobogó / Brise",
+    },
+    {
+      swatch: `<line x1="0" y1="6" x2="18" y2="6" stroke="${p.glass}" stroke-width="3.2"/>`,
+      label: "Esquadria vidro",
+    },
+    {
+      swatch: `<circle cx="4" cy="6" r="3" fill="${p.accentTeal}"/><line x1="7" y1="6" x2="17" y2="6" stroke="${p.accentTeal}" stroke-width="2"/>`,
+      label: "Escada SOBE/DESCE",
+    },
+    {
+      swatch: `<rect x="0" y="0" width="18" height="12" rx="2" fill="url(#pat-pisograma)" stroke="${p.dimLine}" stroke-width="0.7"/>`,
+      label: "Pisograma dren.",
+    },
+    {
+      swatch: `<rect x="0" y="0" width="18" height="12" rx="2" fill="url(#pat-deck)" stroke="${p.deckLine}" stroke-width="0.7"/>`,
+      label: "Deck cumaru",
+    },
+    {
+      swatch: `<rect x="0" y="0" width="18" height="12" rx="2" fill="url(#pat-pool)" stroke="${p.poolHighlight}" stroke-width="0.9"/>`,
+      label: "Piscina / Ducha",
+    },
+    {
+      swatch: `<line x1="0" y1="6" x2="17" y2="6" stroke="${p.wind}" stroke-width="2" stroke-dasharray="4 3"/>`,
+      label: "Brisa SO 210°",
+    },
+  ];
+  const colW = lotW / 4;
+  return `
+  <g class="layer-legend" transform="translate(0 ${fmt(y0)})" pointer-events="none">
+    <rect x="0" y="0" width="${fmt(lotW)}" height="54" rx="6" fill="${p.lotBase}" stroke="${p.dimLine}" stroke-width="0.8" opacity="0.9"/>
+    ${items
+      .map((it, idx) => {
+        const col = idx % 4;
+        const row = Math.floor(idx / 4);
+        const ix = col * colW + 12;
+        const iy = row * 21 + 10;
+        return `<g transform="translate(${fmt(ix)} ${fmt(iy)})">
+          ${it.swatch}
+          <text x="24" y="9" fill="${p.textPrimary}" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="8.6" font-weight="600">${escapeXml(it.label)}</text>
+        </g>`;
+      })
+      .join("")}
   </g>`;
 }
 
@@ -1202,6 +1297,8 @@ export function renderMasterPlanSVG(
         "surf-rack",
         "bike-rack",
         "trash-bin",
+        "outdoor-shower",
+        "tank-sink",
         "bench",
         "stairs-u",
       ].includes(f.kind) &&
@@ -1348,11 +1445,12 @@ export function renderMasterPlanSVG(
   <!-- Compass Rose -->
   ${renderCompass(plan, p)}
 
-  <!-- Bottom technical sheet caption inside SVG (nice for exports & print) -->
-  <g transform="translate(0 ${fmt(lotH + 78)})" pointer-events="none">
+  <!-- Bottom technical sheet caption & legend inside SVG (nice for exports & print) -->
+  <g transform="translate(0 ${fmt(lotH + 74)})" pointer-events="none">
     <text x="0" y="0" fill="${p.textPrimary}" font-family="'Fraunces', Georgia, serif" font-size="14" font-weight="600">Planta Saquarema · ${escapeXml(view === "implantacao" ? "Implantação Geral" : view === "terreo" ? "Pavimento Térreo" : view === "superior" ? "2º Pavimento" : "Cobertura & Bioclimatismo")}</text>
-    <text x="${fmt(lotW)}" y="0" text-anchor="end" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600">ESCALA GRÁFICA 1:100</text>
+    <text x="${fmt(lotW)}" y="0" text-anchor="end" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600">TOPO: SO 210° (PRAIA) · ESCALA 1:100</text>
     <text x="0" y="16" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="8.6">TERRENO 15,00 × 25,00 m (375,00 m²) · CASA PRINCIPAL + CASA SECUNDÁRIA + 4 KITNETS · MIT · BanguDevClub</text>
   </g>
+  ${renderSvgLegend(plan, p)}
 </svg>`;
 }

@@ -6,10 +6,10 @@ Planta arquitetônica detalhada, mobiliada e interativa para um **terreno 15 × 
 
 ## Programa Arquitetônico
 
-A rua está posicionada na **parte superior da planta** (Norte/Frente):
+A rua está posicionada na **parte superior da planta** (`SO 210°`, frente praia com ventos marítimos):
 
 - **Casa Principal (2 pavimentos + 2 vagas):** `57,60 m²` por pavimento (`115,20 m²` construídos) + varanda gourmet coberta, deck em cumaru e piscina de raia compacta (`4,00 × 1,75 m`). Sala de estar/jantar integradas, cozinha americana com ilha, lavabo, área de serviço, suíte master com closet, 2 quartos/escritório e banheiro social.
-- **Casa Secundária (2 pavimentos + 1 vaga):** `45,24 m²` por pavimento (`90,48 m²` construídos) + quintal e deck privativos com pergolado e rede. Sala/jantar integrados, cozinha americana com bancada, lavabo, lavanderia compacta, suíte, 2º quarto e escritório privativo.
+- **Casa Secundária (2 pavimentos + 1 vaga):** `45,24 m²` por pavimento (`90,48 m²` construídos) + jardim frontal com ducha externa pós-praia, tanque de apoio, pranchário e bicicletário + quintal e deck privativos com pergolado e rede. Sala/jantar integrados, cozinha americana com bancada, lavabo, lavanderia compacta, suíte, 2º quarto e escritório privativo.
 - **4 Kitnets (2 blocos de 2 pavimentos):**
   - **Bloco Kitnet A** (Kitnet 01 térreo + Kitnet 02 superior): `31,20 m²`/unidade (`62,40 m²`).
   - **Bloco Kitnet B** (Kitnet 03 térreo + Kitnet 04 superior): `30,16 m²`/unidade (`60,32 m²`).
@@ -35,9 +35,10 @@ A rua está posicionada na **parte superior da planta** (Norte/Frente):
 - **Foco rápido por unidade:** zoom suave direto na Casa Principal, Casa Secundária, Bloco Kitnet A, Bloco Kitnet B ou Paisagismo & Lazer.
 - **Inspetor de ambientes:** clique em qualquer cômodo para ver dimensões, área útil, ventilação, mobília incluída e destaques projetuais.
 - **Painéis técnicos:** Resumo Urbanístico, Quadro de Áreas filtrável e Guia de Técnicas Modernas & Paisagismo.
-- **Exportação:** download em SVG vetorial e impressão/PDF em folha técnica.
+- **Exportação unificada:** botão único `Exportar` com opções **SVG** (vetorial), **PNG** (`2×`), **JPG** (`2×`) e **PDF** (prancha A3).
+- **Legenda:** popover interativo (atalho `L`) e legenda gráfica embutida na folha SVG/impressão.
 - **Temas:** Papel Arquitetônico (claro) e Estúdio Noturno (escuro).
-- **Atalhos de teclado:** `1–4` (pavimentos), `+`/`-` (zoom), `0`/`F` (ajustar), `T` (tema), `Esc` (fechar seleção).
+- **Atalhos de teclado:** `1–4` (pavimentos), `L` (legenda), `+`/`-` (zoom), `0`/`F` (ajustar), `T` (tema), `Esc` (fechar seleção).
 
 ## Stack Técnica
 
