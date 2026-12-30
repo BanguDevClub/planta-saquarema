@@ -77,9 +77,9 @@ describe("Planta Saquarema — Invariantes Arquitetônicos", () => {
     ).toBe(true);
   });
 
-  test("orientação frontal aponta para SO 210° (praia) com ventos marítimos", () => {
-    expect(MASTER_PLAN.meta.streetName).toContain("SO 210°");
-    expect(MASTER_PLAN.meta.prevailingWind).toContain("SO 210°");
+  test("orientação frontal aponta para Sul 180° (praia) com ventos marítimos", () => {
+    expect(MASTER_PLAN.meta.streetName).toContain("SUL 180°");
+    expect(MASTER_PLAN.meta.prevailingWind).toContain("S 180°");
   });
 
   test("jardim frontal da Casa Secundária inclui ducha externa e tanque", () => {
@@ -124,7 +124,7 @@ describe("Planta Saquarema — Invariantes Arquitetônicos", () => {
     }
   });
 
-  test("todas as 4 vistas renderizam SVG válido com rua SO 210° e legenda", () => {
+  test("todas as 4 vistas renderizam SVG válido com rua Sul 180° e legenda", () => {
     const layers = {
       furniture: true,
       dimensions: true,
@@ -149,7 +149,7 @@ describe("Planta Saquarema — Invariantes Arquitetônicos", () => {
       expect(svg.startsWith("<svg ")).toBe(true);
       expect(svg.endsWith("</svg>")).toBe(true);
       expect(svg).toContain("RUA DAS ONDAS");
-      expect(svg).toContain("SO 210°");
+      expect(svg).toContain("SUL 180°");
       expect(svg).toContain("layer-legend");
       expect(svg).toContain("Planta Saquarema");
       const svgWithoutComments = svg.replace(/<!--[\s\S]*?-->/g, "");

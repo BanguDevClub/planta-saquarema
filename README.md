@@ -6,7 +6,7 @@ Planta arquitetônica detalhada, mobiliada e interativa para um **terreno 15 × 
 
 ## Programa Arquitetônico
 
-A rua está posicionada na **parte superior da planta** (`SO 210°`, frente praia com ventos marítimos):
+A rua está posicionada na **parte superior da planta** (`Sul 180°`, frente praia com ventos marítimos; Leste à esquerda, Oeste à direita e Norte aos fundos):
 
 - **Casa Principal (2 pavimentos + 2 vagas):** `57,60 m²` por pavimento (`115,20 m²` construídos) + varanda gourmet coberta, deck em cumaru e piscina de raia compacta (`4,00 × 1,75 m`). Sala de estar/jantar integradas, cozinha americana com ilha, lavabo, área de serviço, suíte master com closet, 2 quartos/escritório e banheiro social.
 - **Casa Secundária (2 pavimentos + 1 vaga):** `45,24 m²` por pavimento (`90,48 m²` construídos) + jardim frontal com ducha externa pós-praia, tanque de apoio, pranchário e bicicletário + quintal e deck privativos com pergolado e rede. Sala/jantar integrados, cozinha americana com bancada, lavabo, lavanderia compacta, suíte, 2º quarto e escritório privativo.

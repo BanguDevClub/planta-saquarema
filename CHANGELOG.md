@@ -4,6 +4,14 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.2.1] - 2026-12-30
+
+### Alterado
+
+- **Ajuste de orientação (aferição com bússola):** topo da planta atualizado de `SO 210°` para **Sul (`S 180°`)** exato, mantendo os **ventos marítimos** vindos da frente praia.
+- **Rosa dos ventos e trajetória solar recalibradas:** agulha `N` rotacionada em `180°` (Norte nos fundos, Leste à esquerda, Oeste à direita), com **Sol da Manhã (Leste)** à esquerda, **Sol da Tarde (Oeste)** à direita e arco solar voltado ao **Norte** (Hemisfério Sul).
+- Referências atualizadas em `src/data/plan.ts`, `src/data/techniques.ts`, `src/engine/svg-renderer.ts`, `src/app.ts`, `index.html`, `README.md`, `AGENTS.md` e `tests/plan.test.ts`.
+
 ## [1.2.0] - 2026-12-30
 
 ### Adicionado

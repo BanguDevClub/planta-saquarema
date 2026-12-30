@@ -18,7 +18,7 @@ import { formatArea, rectArea } from "./geometry.ts";
 export const SVG_SCALE = 48; // px per meter
 export const VIEWBOX_MARGIN_LEFT = 120;
 export const VIEWBOX_MARGIN_RIGHT = 148;
-export const VIEWBOX_MARGIN_TOP = 190; // space for street & beachside SO 210° margin
+export const VIEWBOX_MARGIN_TOP = 190; // space for street & beachside South (180°) margin
 export const VIEWBOX_MARGIN_BOTTOM = 186; // caption + graphic legend strip
 
 export interface RenderOptions {
@@ -1081,7 +1081,7 @@ function renderBioclimatic(
   const h = my(plan.meta.lotDepth);
   return `
   <g class="layer-bioclimatic" pointer-events="none">
-    <!-- Prevailing maritime winds entering from the beach (TOP = SO 210°) -->
+    <!-- Prevailing maritime winds entering from the beach (TOP = Sul 180°) -->
     <g stroke="${p.wind}" stroke-width="1.9" fill="none" opacity="0.48" stroke-dasharray="9 6">
       <path d="M ${fmt(mx(7.6))} ${fmt(my(-0.6))} C ${fmt(mx(7.6))} ${fmt(my(3.2))}, ${fmt(mx(7.6))} ${fmt(my(9.0))}, ${fmt(mx(7.6))} ${fmt(my(17.8))}" marker-end="url(#arrow-wind)"/>
       <path d="M ${fmt(mx(3.4))} ${fmt(my(-0.4))} C ${fmt(mx(3.6))} ${fmt(my(3.4))}, ${fmt(mx(3.2))} ${fmt(my(7.0))}, ${fmt(mx(2.9))} ${fmt(my(15.2))}" marker-end="url(#arrow-wind)" opacity="0.58"/>
@@ -1091,23 +1091,28 @@ function renderBioclimatic(
     <g transform="translate(${fmt(w + 62)} ${fmt(my(1.15))})">
       <circle cx="0" cy="0" r="29" fill="${p.paper}" stroke="${p.wind}" stroke-width="1.5" opacity="0.94"/>
       <text x="0" y="-10" text-anchor="middle" fill="${p.wind}" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="700">MARÍTIMO</text>
-      <text x="0" y="2" text-anchor="middle" fill="${p.textPrimary}" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="800">SO 210°</text>
+      <text x="0" y="2" text-anchor="middle" fill="${p.textPrimary}" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="800">S 180°</text>
       <text x="0" y="13" text-anchor="middle" fill="${p.wind}" font-family="'JetBrains Mono', monospace" font-size="6.8" font-weight="600">PRAIA ↑</text>
     </g>
-    <!-- Solar orientation hints (Top = SO 210° => Leste is lower-left, Oeste is upper-right) -->
-    <path d="M ${fmt(w + 62)} ${fmt(h * 0.44)} Q ${fmt(w + 96)} ${fmt(h * 0.27)} ${fmt(w + 62)} ${fmt(my(4.8))}" fill="none" stroke="${p.sun}" stroke-width="2" stroke-dasharray="5 5" opacity="0.72"/>
-    <g transform="translate(${fmt(w + 62)} ${fmt(h * 0.48)})">
+    <!-- Solar orientation (Top = S 180° => Leste is LEFT, Norte is BOTTOM, Oeste is RIGHT) -->
+    <!-- East: Morning Sun -->
+    <path d="M ${fmt(-64)} ${fmt(h * 0.44)} Q ${fmt(-94)} ${fmt(h * 0.6)} ${fmt(-64)} ${fmt(h * 0.72)}" fill="none" stroke="${p.sun}" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.68"/>
+    <g transform="translate(${fmt(-64)} ${fmt(h * 0.38)})">
       <circle cx="0" cy="0" r="10.5" fill="${p.sun}" opacity="0.9"/>
       <circle cx="0" cy="0" r="16" fill="none" stroke="${p.sun}" stroke-width="1.4" stroke-dasharray="3 4"/>
-      <text x="0" y="29" text-anchor="middle" fill="${p.sun}" font-family="'JetBrains Mono', monospace" font-size="7.6" font-weight="700">SOL TARDE</text>
-      <text x="0" y="39" text-anchor="middle" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="6.8">(OESTE)</text>
+      <text x="0" y="-31" text-anchor="middle" fill="${p.sun}" font-family="'JetBrains Mono', monospace" font-size="7.4" font-weight="700">SOL MANHÃ</text>
+      <text x="0" y="-21" text-anchor="middle" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="6.4">(LESTE)</text>
     </g>
-    <g transform="translate(${fmt(-64)} ${fmt(h * 0.72)})">
-      <circle cx="0" cy="0" r="8.5" fill="${p.sun}" opacity="0.75"/>
-      <circle cx="0" cy="0" r="13.5" fill="none" stroke="${p.sun}" stroke-width="1.2" stroke-dasharray="3 3"/>
-      <text x="0" y="25" text-anchor="middle" fill="${p.sun}" font-family="'JetBrains Mono', monospace" font-size="7.2" font-weight="700">MANHÃ</text>
-      <text x="0" y="34" text-anchor="middle" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="6.4">(LESTE)</text>
+    <!-- West: Afternoon Sun -->
+    <path d="M ${fmt(w + 62)} ${fmt(h * 0.44)} Q ${fmt(w + 92)} ${fmt(h * 0.6)} ${fmt(w + 62)} ${fmt(h * 0.72)}" fill="none" stroke="${p.sun}" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.68"/>
+    <g transform="translate(${fmt(w + 62)} ${fmt(h * 0.38)})">
+      <circle cx="0" cy="0" r="10.5" fill="${p.sun}" opacity="0.82"/>
+      <circle cx="0" cy="0" r="16" fill="none" stroke="${p.sun}" stroke-width="1.4" stroke-dasharray="3 4"/>
+      <text x="0" y="-31" text-anchor="middle" fill="${p.sun}" font-family="'JetBrains Mono', monospace" font-size="7.4" font-weight="700">SOL TARDE</text>
+      <text x="0" y="-21" text-anchor="middle" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="6.4">(OESTE)</text>
     </g>
+    <!-- North solar culmination indicator at bottom (Southern Hemisphere: sun arcs through North) -->
+    <text x="${fmt(w / 2)}" y="${fmt(h + 22)}" text-anchor="middle" fill="${p.sun}" font-family="'JetBrains Mono', monospace" font-size="7.4" font-weight="700" opacity="0.92">▲ ARCO SOLAR NORTE (LESTE ← · → OESTE)</text>
   </g>`;
 }
 
@@ -1115,10 +1120,10 @@ function renderCompass(
   plan: MasterPlan,
   p: ReturnType<typeof getPalette>,
 ): string {
-  // Top of plan = SO 210° => azimuth 0° (North) rotates +150° clockwise from screen up (-90° -> +60°)
+  // Top of plan = South (180°) => North (0°) points straight down (+90° screen, rotate 180°)
   const x = -66;
-  const y = my(plan.meta.lotDepth) + 46;
-  const deg = (az: number): number => ((az - 210 - 90) * Math.PI) / 180;
+  const y = my(plan.meta.lotDepth) + 52;
+  const deg = (az: number): number => ((az - 180 - 90) * Math.PI) / 180;
   const pos = (az: number, r: number) => ({
     x: fmt(Math.cos(deg(az)) * r),
     y: fmt(Math.sin(deg(az)) * r),
@@ -1130,17 +1135,16 @@ function renderCompass(
   return `
   <g class="layer-compass" transform="translate(${fmt(x)} ${fmt(y)})" pointer-events="none">
     <circle cx="0" cy="0" r="24" fill="${p.paper}" stroke="${p.dimLine}" stroke-width="1.2"/>
-    <g transform="rotate(150)">
+    <g transform="rotate(180)">
       <polygon points="0,-18 5,-2 0,-6 -5,-2" fill="${p.accentTeal}"/>
       <polygon points="0,18 4,2 0,6 -4,2" fill="${p.dimLine}" opacity="0.5"/>
     </g>
-    <!-- Top reference tick pointing straight toward the beach (SO 210°) -->
-    <line x1="0" y1="-24" x2="0" y2="-28" stroke="${p.wind}" stroke-width="1.8"/>
+    <!-- Top reference tick pointing straight toward the beach (Sul 180°) -->
+    <line x1="0" y1="-24" x2="0" y2="-27" stroke="${p.wind}" stroke-width="1.8"/>
     <text x="${nLbl.x}" y="${Number(nLbl.y) + 3.5}" text-anchor="middle" fill="${p.accentTeal}" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="800">N</text>
     <text x="${lLbl.x}" y="${Number(lLbl.y) + 3}" text-anchor="middle" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="8.2" font-weight="600">L</text>
-    <text x="${sLbl.x}" y="${Number(sLbl.y) + 3}" text-anchor="middle" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="8.2" font-weight="600">S</text>
+    <text x="${sLbl.x}" y="${Number(sLbl.y) + 2}" text-anchor="middle" fill="${p.wind}" font-family="'JetBrains Mono', monospace" font-size="8.6" font-weight="800">S</text>
     <text x="${oLbl.x}" y="${Number(oLbl.y) + 3}" text-anchor="middle" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="8.2" font-weight="600">O</text>
-    <text x="0" y="-33" text-anchor="middle" fill="${p.wind}" font-family="'JetBrains Mono', monospace" font-size="6.6" font-weight="700">SO 210°</text>
   </g>`;
 }
 
@@ -1181,7 +1185,7 @@ function renderSvgLegend(
     },
     {
       swatch: `<line x1="0" y1="6" x2="17" y2="6" stroke="${p.wind}" stroke-width="2" stroke-dasharray="4 3"/>`,
-      label: "Brisa SO 210°",
+      label: "Brisa Sul 180°",
     },
   ];
   const colW = lotW / 4;
@@ -1448,7 +1452,7 @@ export function renderMasterPlanSVG(
   <!-- Bottom technical sheet caption & legend inside SVG (nice for exports & print) -->
   <g transform="translate(0 ${fmt(lotH + 74)})" pointer-events="none">
     <text x="0" y="0" fill="${p.textPrimary}" font-family="'Fraunces', Georgia, serif" font-size="14" font-weight="600">Planta Saquarema · ${escapeXml(view === "implantacao" ? "Implantação Geral" : view === "terreo" ? "Pavimento Térreo" : view === "superior" ? "2º Pavimento" : "Cobertura & Bioclimatismo")}</text>
-    <text x="${fmt(lotW)}" y="0" text-anchor="end" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600">TOPO: SO 210° (PRAIA) · ESCALA 1:100</text>
+    <text x="${fmt(lotW)}" y="0" text-anchor="end" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600">TOPO: SUL 180° (PRAIA) · ESCALA 1:100</text>
     <text x="0" y="16" fill="${p.textMuted}" font-family="'JetBrains Mono', monospace" font-size="8.6">TERRENO 15,00 × 25,00 m (375,00 m²) · CASA PRINCIPAL + CASA SECUNDÁRIA + 4 KITNETS · MIT · BanguDevClub</text>
   </g>
   ${renderSvgLegend(plan, p)}

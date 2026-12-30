@@ -454,7 +454,7 @@ function renderInspectorTab(): string {
       <div class="eyebrow">Saquarema · RJ · Estudo Preliminar</div>
       <h2 class="detail-title">Terreno 15 × 25 m otimizado</h2>
       <p class="detail-desc">
-        Clique em qualquer cômodo, jardim, garagem ou piscina para inspecionar medidas, ventilação e mobília em escala. O topo da planta aponta para <strong>SO 210° (frente praia)</strong> com ventos marítimos.
+        Clique em qualquer cômodo, jardim, garagem ou piscina para inspecionar medidas, ventilação e mobília em escala. O topo da planta aponta para <strong>Sul 180° (frente praia)</strong> com ventos marítimos.
       </p>
     </div>
 

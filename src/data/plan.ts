@@ -229,13 +229,13 @@ export const MASTER_PLAN: MasterPlan = {
     title: "Planta Saquarema",
     subtitle: "Residencial Tropical & Kitnets · Terreno 15 × 25 m",
     location: "Saquarema, RJ · Litoral Brasileiro",
-    streetName: "RUA DAS ONDAS — FRENTE PRAIA (SO 210°)",
+    streetName: "RUA DAS ONDAS — FRENTE PRAIA (SUL 180°)",
     repoUrl: "https://github.com/BanguDevClub/planta-saquarema",
     lotWidth: 15,
     lotDepth: 25,
     frontSetback: 5,
     floorHeight: 2.88,
-    prevailingWind: "SO 210° (Ventos Marítimos)",
+    prevailingWind: "S 180° (Ventos Marítimos)",
   },
 
   buildings: [
@@ -1767,7 +1767,7 @@ export const MASTER_PLAN: MasterPlan = {
       h: 19.0,
       permeableRatio: 0.72,
       description:
-        "Eixo bioclimático central (2,00 m) que distribui acesso privativo para Casa Secundária e Kitnets, canalizando os ventos marítimos vindos da praia (SO 210°).",
+        "Eixo bioclimático central (2,00 m) que distribui acesso privativo para Casa Secundária e Kitnets, canalizando os ventos marítimos vindos da praia (Sul 180°).",
     },
     {
       id: "ext-vaga-secundaria",

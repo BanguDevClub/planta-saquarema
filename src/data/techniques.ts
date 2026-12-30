@@ -5,9 +5,9 @@ export const TECHNIQUES: TechniqueItem[] = [
     id: "alameda-bioclimatica",
     category: "bioclimatismo",
     title: "Alameda Tropical & Túnel de Brisa",
-    subtitle: "Eixo central de 2,00 m alinhado à frente praia (SO 210°)",
+    subtitle: "Eixo central de 2,00 m alinhado à frente praia (Sul 180°)",
     description:
-      "Um corredor verde de 2,00 m divide o lote em duas faixas independentes, garantindo privacidade total entre a Casa Principal, a Casa Secundária e as 4 Kitnets, além de canalizar os ventos marítimos (SO 210°) que chegam direto da praia de Saquarema.",
+      "Um corredor verde de 2,00 m divide o lote em duas faixas independentes, garantindo privacidade total entre a Casa Principal, a Casa Secundária e as 4 Kitnets, além de canalizar os ventos marítimos (Sul 180°) que chegam direto da praia de Saquarema.",
     application:
       "Eixo X = 6,60 a 8,60 m, do portão frontal até a escada em U dos blocos de fundos.",
     tag: "Ventilação Cruzada",
@@ -62,7 +62,7 @@ export const TECHNIQUES: TechniqueItem[] = [
     title: "Fotovoltaico + Cisterna Pluvial",
     subtitle: "Coleta de chuva e geração solar nas coberturas",
     description:
-      "Lajes técnicas com beirais de proteção abrigam módulos fotovoltaicos orientados para melhor incidência solar (face Norte voltada aos fundos-leste, com frente praia em SO 210°) e conduzem a água da chuva para cisterna enterrada de 5.000 L voltada para rega do jardim e lavagens externas.",
+      "Lajes técnicas com beirais de proteção abrigam módulos fotovoltaicos orientados diretamente para a face Norte (fundos, maior insolação no Hemisfério Sul) e conduzem a água da chuva para cisterna enterrada de 5.000 L voltada para rega do jardim e lavagens externas.",
     application:
       "18 painéis fotovoltaicos estimados + cisterna sob o jardim lateral.",
     tag: "Eficiência",
