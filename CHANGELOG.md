@@ -4,6 +4,22 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.4.1] - 2026-12-30
+
+### Corrigido
+
+- **Layout responsivo do `Dashboard` em tablets e celulares (`src/styles/main.css` e `src/dashboard.ts`)**:
+  - Corrigida a ordem da cascata CSS: as regras base de `.mode-switcher`, `.mode-btn`, `.dashboard-screen` e `.dash-*` estavam declaradas _depois_ dos blocos `@media`, impedindo que os breakpoints responsivos fossem aplicados em celulares e tablets (KPIs travados em 6 colunas, filtros travados em 5 colunas e gráficos/imóveis em 2 colunas).
+  - Barra de filtros `.dash-filters` agora usa `position: static` em telas `≤ 880px`, grade de 2 colunas em tablets e 1 coluna em celulares (`≤ 440px`), com campos `height: 40px` e `font-size: 16px` no mobile (evita zoom automático no iOS Safari).
+  - Cabeçalho `.topbar` reorganizado em 3 linhas limpas em tablets/celulares (marca + ações no topo, seletor `Planta | Dashboard` em destaque abaixo e abas de pavimento quando na planta), evitando cortes mesmo em `320px`.
+  - Corrigido botão de exportação **`CSV`** (`#dash-export-csv`), que ficava sem texto/ícone no celular por causa de `.action-btn span { display: none; }`.
+  - Gráficos SVG largos e tabelas envoltos em rolagem horizontal suave (`.dash-chart-scroll` / `.dash-table-wrap`) com dicas sutis no mobile, preservando legibilidade sem overflow horizontal da página.
+  - Cards de imóveis (`.dash-bcard-metrics`) reorganizados em pares chave/valor em telas estreitas (`≤ 440px`) e `min-width: 0` / `overflow-x: hidden` aplicados aos contêineres.
+
+### Documentação
+
+- Adicionada seção obrigatória **`Design Responsivo`** em `AGENTS.md` com regras de cascata CSS, suporte de `320px` a desktop, safe areas, alvos de toque e rolagem horizontal para tabelas/gráficos largos.
+
 ## [1.4.0] - 2026-12-30
 
 ### Adicionado

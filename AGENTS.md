@@ -51,10 +51,19 @@ bun run export:svg    # gera SVGs vetoriais estáticos em dist/svg/
 bun run validate      # pipeline completo (format:check, lint, typecheck, check:plan, test, build)
 ```
 
+## Design Responsivo (Obrigatório)
+
+Todas as telas (**Planta** e **Dashboard**) devem funcionar com layout responsivo limpo em **desktop**, **tablets** (`≤ 1120px` e `≤ 880px`) e **celulares** (`≤ 600px`, `≤ 440px`, até `320px`):
+
+- **Ordem da cascata CSS:** em `src/styles/main.css`, todas as regras base (desktop) devem vir **antes** dos blocos `@media`, para que os overrides responsivos nunca sejam sobrescritos pela ordem do arquivo.
+- **Prevenção de overflow:** use `min-width: 0`, `max-width: 100%` em filhos de grid/flex e `overflow-x: hidden` nos contêineres principais de página (`.dashboard-screen`), nunca deixando tabelas ou gráficos empurrarem a largura da tela.
+- **Tabelas e gráficos largos em telas pequenas:** envolva com contêineres de rolagem horizontal (`overflow-x: auto; -webkit-overflow-scrolling: touch;`) em vez de esmagar rótulos ou quebrar o layout.
+- **Usabilidade mobile:** respeite `env(safe-area-inset-*)`, evite barras de filtro fixas (`position: sticky`) altas no celular, garanta alvos de toque confortáveis (`≥ 36px`) e use `font-size: 16px` em `input`/`select` no mobile (evita zoom automático no iOS Safari).
+
 ## Verificação Antes de Finalizar
 
-Sempre que alterar `src/data/plan.ts`, `src/engine/*`, `src/app.ts` ou scripts:
+Sempre que alterar `src/data/plan.ts`, `src/engine/*`, `src/app.ts`, `src/dashboard.ts`, `src/styles/*` ou scripts:
 
 1. Rode `bun run validate`.
-2. Se alterou layout visual, confira a renderização real no navegador (desktop e mobile, temas claro e escuro, todas as 4 visualizações de pavimento).
+2. Se alterou layout visual, confira a renderização real (desktop, tablet e celular, temas claro e escuro, todas as 4 visualizações de pavimento e a tela `Dashboard`).
 3. Não introduza dependências pesadas sem necessidade; mantenha `bun audit` limpo.

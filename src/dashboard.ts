@@ -298,7 +298,10 @@ export function renderDashboardView(
         </div>
         <div class="dash-filter-actions">
           ${isFiltered ? `<button type="button" class="clear-btn" id="dash-reset">Limpar</button>` : ""}
-          <button type="button" class="action-btn" id="dash-export-csv" title="Exportar tabela filtrada em CSV">
+          <button type="button" class="action-btn dash-csv-btn" id="dash-export-csv" title="Exportar tabela filtrada em CSV">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
             <span>CSV</span>
           </button>
         </div>
@@ -353,7 +356,10 @@ export function renderDashboardView(
               <span><i style="background:#4f6d8a"></i>Interno</span>
             </div>
           </div>
-          ${renderThermalStackedChart(visibleBuildings, theme)}
+          <div class="dash-chart-scroll">
+            ${renderThermalStackedChart(visibleBuildings, theme)}
+          </div>
+          <p class="dash-chart-hint">Deslize para ver o gráfico completo →</p>
         </section>
 
         <section class="dash-card">
@@ -367,7 +373,10 @@ export function renderDashboardView(
               <span><i style="background:#b56345"></i>Consumo</span>
             </div>
           </div>
-          ${renderEnergyChart(visibleBuildings, theme)}
+          <div class="dash-chart-scroll">
+            ${renderEnergyChart(visibleBuildings, theme)}
+          </div>
+          <p class="dash-chart-hint">Deslize para ver o gráfico completo →</p>
         </section>
 
         <section class="dash-card">
@@ -381,7 +390,10 @@ export function renderDashboardView(
               <span><i style="background:#2b79a8"></i>Uso/dia</span>
             </div>
           </div>
-          ${renderWaterChart(visibleBuildings, theme)}
+          <div class="dash-chart-scroll">
+            ${renderWaterChart(visibleBuildings, theme)}
+          </div>
+          <p class="dash-chart-hint">Deslize para ver o gráfico completo →</p>
         </section>
 
         <section class="dash-card">
@@ -391,17 +403,19 @@ export function renderDashboardView(
               <p>Distribuição bruta antes do crédito passivo da brisa marítima</p>
             </div>
           </div>
-          ${renderThermalDonut(
-            {
-              solarWindowsBtu: filteredSolarBtu,
-              wallsRoofBtu: filteredWallsBtu,
-              ventilationBtu: filteredVentBtu,
-              internalLoadBtu: filteredIntBtu,
-              breezeCreditBtu: filteredCreditBtu,
-              totalBtu: filteredBtu,
-            },
-            theme,
-          )}
+          <div class="dash-chart-scroll dash-chart-scroll--donut">
+            ${renderThermalDonut(
+              {
+                solarWindowsBtu: filteredSolarBtu,
+                wallsRoofBtu: filteredWallsBtu,
+                ventilationBtu: filteredVentBtu,
+                internalLoadBtu: filteredIntBtu,
+                breezeCreditBtu: filteredCreditBtu,
+                totalBtu: filteredBtu,
+              },
+              theme,
+            )}
+          </div>
         </section>
 
         <section class="dash-card dash-card-wide">
@@ -415,7 +429,10 @@ export function renderDashboardView(
               <span><i style="background:#b56345"></i>Consumo Est.</span>
             </div>
           </div>
-          ${renderMonthlyChart(data.monthlySeries, theme)}
+          <div class="dash-chart-scroll dash-chart-scroll--wide">
+            ${renderMonthlyChart(data.monthlySeries, theme)}
+          </div>
+          <p class="dash-chart-hint">Deslize para ver todos os 12 meses →</p>
         </section>
       </div>
 
@@ -464,6 +481,7 @@ export function renderDashboardView(
             <p>Clique no cabeçalho para ordenar · clique na linha para abrir o cômodo direto na <strong>Planta</strong></p>
           </div>
         </div>
+        <p class="dash-table-hint">Deslize horizontalmente para ver todas as colunas →</p>
         <div class="dash-table-wrap">
           <table class="dash-table">
             <thead>
@@ -511,6 +529,7 @@ export function renderDashboardView(
             <p>Terreno ${formatArea(data.totals.lotAreaM2)} · cisterna pluvial de 5.000 L para rega e lavagens</p>
           </div>
         </div>
+        <p class="dash-table-hint">Deslize horizontalmente para ver todas as colunas →</p>
         <div class="dash-table-wrap">
           <table class="dash-table">
             <thead>
